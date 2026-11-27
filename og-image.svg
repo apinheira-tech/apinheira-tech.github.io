@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="background" x1="30" y1="0" x2="1160" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#211A35"/>
+      <stop offset=".55" stop-color="#171324"/>
+      <stop offset="1" stop-color="#0D101B"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="54" y1="62" x2="450" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDD6FE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="current" x1="56" y1="222" x2="580" y2="554" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171B2A"/>
+      <stop offset="1" stop-color="#11111D"/>
+    </linearGradient>
+    <linearGradient id="roadmap" x1="620" y1="222" x2="1144" y2="554" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18182B"/>
+      <stop offset="1" stop-color="#11111D"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#FFF" stroke-opacity=".035"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="1035" cy="68" r="118" fill="#7C3AED" fill-opacity=".12" filter="url(#glow)"/>
+  <circle cx="166" cy="580" r="100" fill="#10B981" fill-opacity=".08" filter="url(#glow)"/>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="56" y="46" width="42" height="42" rx="13" fill="#30264A" stroke="#C4B5FD" stroke-opacity=".35"/>
+    <path d="M82 54h-2c-4 0-5 3-6 7l-6 18c-1 4-2 5-6 5h-2v-4h1c2 0 3-1 4-4l6-18c2-6 4-8 9-8h2v4Z" fill="url(#brand)"/>
+    <path d="M80 76c-2-2-6-2-6 1 0 2 6 2 6 4s-4 3-8 2" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+    <text x="111" y="61" fill="#D1D5DB" font-size="15" font-weight="600" letter-spacing="2">PORTFÓLIO DE SOFTWARE</text>
+    <text x="111" y="86" fill="url(#brand)" font-size="18" font-weight="700">SIMONE PINHEIRO</text>
+    <text x="56" y="145" fill="#F9FAFB" font-size="31" font-weight="700">Arquitetura hoje. Novas possibilidades amanhã.</text>
+    <text x="58" y="177" fill="#A1A1AA" font-size="15">MVP publicado · evolução planejada com Java, Spring Boot e inteligência artificial</text>
+
+    <rect x="56" y="211" width="524" height="355" rx="20" fill="url(#current)" stroke="#10B981" stroke-opacity=".55" stroke-width="1.5"/>
+    <rect x="620" y="211" width="524" height="355" rx="20" fill="url(#roadmap)" stroke="#06B6D4" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="7 7"/>
+
+    <circle cx="82" cy="242" r="5" fill="#34D399"/>
+    <text x="98" y="247" fill="#6EE7B7" font-size="12" font-weight="700" letter-spacing="1.8">FASE 1 · MVP NO AR</text>
+    <text x="646" y="247" fill="#67E8F9" font-size="12" font-weight="700" letter-spacing="1.8">FASE 2 · ROADMAP</text>
+
+    <rect x="84" y="277" width="112" height="58" rx="12" fill="#111827" stroke="#64748B" stroke-opacity=".75"/>
+    <text x="100" y="311" fill="#F9FAFB" font-size="14" font-weight="600">Visitante</text>
+    <path d="M196 306h14m0 0-6-5m6 5-6 5" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="210" y="277" width="342" height="58" rx="12" fill="#111827" stroke="#10B981" stroke-opacity=".75"/>
+    <text x="230" y="302" fill="#F9FAFB" font-size="16" font-weight="700">GitHub Pages</text>
+    <text x="230" y="321" fill="#9CA3AF" font-size="12">HTML · Tailwind CSS · JavaScript</text>
+
+    <rect x="84" y="354" width="220" height="65" rx="11" fill="#1E293B" stroke="#38BDF8" stroke-opacity=".55"/>
+    <text x="102" y="380" fill="#F9FAFB" font-size="14" font-weight="600">Diagramas</text>
+    <text x="102" y="400" fill="#9CA3AF" font-size="12">Mermaid.js</text>
+    <rect x="332" y="354" width="220" height="65" rx="11" fill="#1E293B" stroke="#10B981" stroke-opacity=".55"/>
+    <text x="350" y="380" fill="#F9FAFB" font-size="14" font-weight="600">Comunidades</text>
+    <text x="350" y="400" fill="#9CA3AF" font-size="12">DebugTech · Coders.java · EG</text>
+    <path d="M381 335v10H194v9m187-9v9m0-9h61v9" stroke="#64748B" stroke-width="1.5"/>
+
+    <text x="84" y="466" fill="#A1A1AA" font-size="12" letter-spacing="1.1">PORTFÓLIO · PROJETOS · ARTIGOS</text>
+    <text x="84" y="493" fill="#E5E7EB" font-size="14">Uma plataforma para compartilhar experiência</text>
+    <text x="84" y="514" fill="#E5E7EB" font-size="14">e conectar pessoas da comunidade tech.</text>
+
+    <rect x="648" y="277" width="468" height="58" rx="12" fill="#111827" stroke="#06B6D4" stroke-opacity=".75"/>
+    <text x="668" y="302" fill="#F9FAFB" font-size="16" font-weight="700">API Gateway · Spring Boot 3</text>
+    <text x="668" y="321" fill="#9CA3AF" font-size="12">Java 21 · integração REST / SSE</text>
+    <path d="M882 335v18m0 0-5-6m5 6 5-6" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="648" y="356" width="220" height="65" rx="11" fill="#1E293B" stroke="#38BDF8" stroke-opacity=".65"/>
+    <text x="666" y="382" fill="#F9FAFB" font-size="14" font-weight="600">Assistente virtual</text>
+    <text x="666" y="402" fill="#9CA3AF" font-size="12">Spring AI · RAG de carreira</text>
+    <rect x="896" y="356" width="220" height="65" rx="11" fill="#1E293B" stroke="#38BDF8" stroke-opacity=".65"/>
+    <text x="914" y="382" fill="#F9FAFB" font-size="14" font-weight="600">Newsletter</text>
+    <text x="914" y="402" fill="#9CA3AF" font-size="12">Inscrições · Spring Batch · e-mail</text>
+    <path d="M882 335v10H758v11m124-11v11" stroke="#64748B" stroke-width="1.5"/>
+
+    <rect x="772" y="445" width="220" height="58" rx="11" fill="#07090E" stroke="#10B981" stroke-opacity=".65"/>
+    <text x="792" y="470" fill="#F9FAFB" font-size="14" font-weight="600">PostgreSQL</text>
+    <text x="792" y="488" fill="#9CA3AF" font-size="12">Conteúdos · eventos</text>
+    <path d="M758 421v12h124v12m124-24v12H882v12" stroke="#64748B" stroke-width="1.5"/>
+
+    <rect x="56" y="584" width="8" height="8" rx="4" fill="#34D399"/>
+    <text x="75" y="592" fill="#A1A1AA" font-size="12">Construindo tecnologia com propósito, arquitetura e comunidade.</text>
+    <text x="1144" y="592" fill="#71717A" font-size="11" text-anchor="end">apinheira-tech.github.io</text>
+  </g>
+</svg>
