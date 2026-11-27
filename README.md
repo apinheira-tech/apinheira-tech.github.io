@@ -4,4 +4,4 @@ Portfólio profissional de Simone Pinheiro, desenvolvedora back-end Java. O site
 
 ## Próximos passos
 
-Evoluir o site com um back-end integrado para facilitar o acesso às iniciativas, oferecer inscrição em uma newsletter e centralizar conteúdos. Também está prevista a criação de um chat para responder dúvidas sobre as seções do site, os projetos e portfólio e a trajetória profissional da Simone.
+Evoluir o site com um back-end integrado para facilitar o acesso às iniciativas, oferecer inscrição em uma newsletter e centralizar conteúdos. Também está prevista a criação de um chat para responder dúvidas sobre as seções do site, os projetos e portfólio, bem como minha trajetória profissional.
