@@ -3,7 +3,8 @@
 Portfólio profissional de Simone Pinheiro, desenvolvedora back-end Java. O site apresenta sua experiência, projetos de arquitetura, artigos e iniciativas de comunidade.
 
 ### Este é um MVP de frontend
-[Visite o site]([https://apinheira-tech.github.io "Portfólio em construção")
+
+[ACESSE ao meu PORTFóLIO AQUI]([https://apinheira-tech.github.io "Portfólio em construção")
 
 ## Próximos passos
 
