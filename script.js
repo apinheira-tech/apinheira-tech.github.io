@@ -6,6 +6,34 @@ if (yearElement) {
 
 const revealElements = document.querySelectorAll('.reveal');
 
+const hoverMenuCloseTimers = new WeakMap();
+const hoverMenus = document.querySelectorAll('.community-menu, .articles-menu');
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  hoverMenus.forEach((menu) => {
+    menu.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') {
+        return;
+      }
+
+      window.clearTimeout(hoverMenuCloseTimers.get(menu));
+      menu.open = true;
+    });
+
+    menu.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') {
+        return;
+      }
+
+      const closeTimer = window.setTimeout(() => {
+        menu.open = false;
+      }, 180);
+
+      hoverMenuCloseTimers.set(menu, closeTimer);
+    });
+  });
+}
+
 document.querySelectorAll('.community-preview[href^="#"]').forEach((link) => {
   link.addEventListener('click', () => {
     link.closest('.community-menu')?.removeAttribute('open');
