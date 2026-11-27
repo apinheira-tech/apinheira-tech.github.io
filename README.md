@@ -1,8 +1,6 @@
-# Portfólio de Simone Pinheiro
+# Portfólio de Simone Pinheiro | MVP FrontEnd
 
 Portfólio profissional de Simone Pinheiro, desenvolvedora back-end Java. O site apresenta sua experiência, projetos de arquitetura, artigos e iniciativas de comunidade.
-
-### Este é um MVP de frontend
 
 [ACESSE ao meu PORTFóLIO AQUI]([https://apinheira-tech.github.io "Portfólio em construção")
 
