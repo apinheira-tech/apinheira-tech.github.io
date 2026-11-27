@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090810" />
+  <meta name="description" content="Portfólio de Simone Pinheiro, desenvolvedora back-end Java especializada em microsserviços, mensageria e arquitetura em nuvem." />
+  <title>Simone Pinheiro | Desenvolvedora Back-end Java Sênior</title>
+  
+  <!-- Fontes para texto e trechos técnicos. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Estilos personalizados do portfólio. -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Tailwind é usado nas classes utilitárias da página. -->
+  <script>
+    window.tailwind = {
+      config: {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              obsidian: '#07090E',
+              surface: '#0E121B',
+              accent: '#10B981',
+              cyanGlow: '#06B6D4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-grid antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Navegação principal fixa. -->
+  <header class="fixed top-0 w-full z-40 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
+    <div class="site-header__inner max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="font-mono text-sm font-medium tracking-wider text-white flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+        <span>apinheira-tech<span class="text-emerald-400">.dev</span></span>
+      </a>
+
+      <nav class="site-nav flex items-center gap-8 text-sm font-medium text-gray-400" aria-label="Navegação principal">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#projetos" class="hover:text-white transition-colors">Projetos & Arquitetura</a>
+        <details class="community-menu">
+          <summary class="community-menu__trigger hover:text-white transition-colors">
+            Comunidade
+            <svg class="community-menu__chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none">
+              <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="community-menu__panel">
+            <a class="community-preview" href="#debugtech">
+              <span class="community-preview__name">#DebugTech</span>
+              <span class="community-preview__summary">Palestras, mentorias e mini workshops online para compartilhar conhecimento e dar visibilidade a profissionais experientes e iniciantes.</span>
+              <span class="community-preview__link">Conheça a iniciativa <span aria-hidden="true">↓</span></span>
+            </a>
+            <a class="community-preview" href="#coders-java">
+              <span class="community-preview__name">Coders.java</span>
+              <span class="community-preview__summary">Comunidade de eventos online, clube do livro e apoio à iniciativa EngineersGirls.</span>
+              <span class="community-preview__link">Conheça a comunidade <span aria-hidden="true">↓</span></span>
+            </a>
+            <a class="community-menu__form" href="https://forms.gle/B9rTzn6cZ6uCxdBQA" target="_blank" rel="noopener noreferrer">
+              Formulário da comunidade <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </details>
+        <details class="articles-menu">
+          <summary class="articles-menu__trigger hover:text-white transition-colors">
+            Artigos
+            <svg class="community-menu__chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none">
+              <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="articles-menu__panel" aria-label="Artigos publicados">
+            <a class="article-preview" href="https://www.linkedin.com/in/apinheira-tech/recent-activity/articles/" target="_blank" rel="noopener noreferrer">
+              <span class="article-preview__platform">LINKEDIN</span>
+              <span class="article-preview__title">Artigos e publicações recentes</span>
+              <span class="article-preview__summary">Acesse os artigos publicados no perfil de Simone no LinkedIn.</span>
+              <span class="article-preview__link">Ver artigos <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="article-preview" href="https://dev.to/lady-java/solid-vs-clean-code-vs-clean-architecture-13pn#o-que-%C3%A9-clean-architecture" target="_blank" rel="noopener noreferrer">
+              <span class="article-preview__platform">DEV.TO</span>
+              <span class="article-preview__title">SOLID, Clean Code e Clean Architecture</span>
+              <span class="article-preview__summary">Um guia de engenharia de software com Java que apresenta princípios SOLID, Clean Code e compara arquiteturas como MVC, microsserviços e hexagonal.</span>
+              <span class="article-preview__link">Ler artigo <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="articles-menu__all" href="#artigos">Ver todos os resumos <span aria-hidden="true">↓</span></a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 pt-32 pb-24 space-y-32">
+
+    <!-- SEÇÃO 1: HOME & RESUMO EXECUTIVO -->
+    <section id="home" class="reveal active space-y-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 font-mono text-xs backdrop-blur-sm">
+        <span>Java 8 | 11 | 17 | 21+</span>
+        <span>•</span>
+        <span>Spring Framework</span>
+        <span>•</span>
+        <span>Sistemas Distribuídos</span>
+      </div>
+
+      <div class="space-y-4">
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight">
+          Simone Pinheiro
+        </h1>
+        <p class="text-xl sm:text-2xl text-gray-300 font-light max-w-3xl leading-relaxed">
+          Desenvolvedora Back-end Java <span class="text-emerald-400 font-normal">|</span> Software Engineer 
+Especialista em microsserviços com <strong class="text-white font-medium">Spring Boot</strong>, mensageria com <strong class="text-white font-medium">pub/sub e messagem broker. </strong> Arquitetura em nuvem <strong class="text-white font-medium">Multicloud</strong> Processamento em lote ETL com Spring Batch e integração de sistemas.
+        </p>
+      </div>
+
+      <!-- Métricas de impacto. -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+        <div class="tech-card rounded-xl p-6">
+          <p class="font-mono text-2xl font-bold text-emerald-400">-40%</p>
+          <p class="text-sm text-gray-300 mt-1">Redução na latência média de APIs críticas com cache distribuído em Redis.</p>
+        </div>
+        <div class="tech-card rounded-xl p-6">
+          <p class="font-mono text-2xl font-bold text-cyan-400">90%+</p>
+          <p class="text-sm text-gray-300 mt-1">Cobertura de testes automatizados (unitários, integração com Testcontainers).</p>
+        </div>
+        <div class="tech-card rounded-xl p-6">
+          <p class="font-mono text-2xl font-bold text-white">99.95%</p>
+          <p class="text-sm text-gray-300 mt-1">Disponibilidade em pipelines orientados a eventos e resiliência com Resilience4j.</p>
+        </div>
+      </div>
+
+      <!-- Links profissionais. -->
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="https://github.com/apinheira-tech" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-white text-obsidian font-medium text-sm hover:bg-gray-200 transition flex items-center gap-2 shadow-lg shadow-white/5">
+
+          <span>GitHub</span>
+          <span class="font-mono text-xs">↗</span>
+        </a>
+        <a href="https://linkedin.com/in/sapinheira-tech" target="_blank" rel="noopener noreferrer" class="tech-card px-4 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:text-white flex items-center gap-2">
+          <span>LinkedIn</span>
+          <span class="font-mono text-xs text-emerald-400">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/apinheira-tech/recent-activity/articles/" target="_blank" rel="noopener noreferrer" class="tech-card px-4 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:text-white flex items-center gap-2">
+          <span>Artigos</span>
+          <span class="font-mono text-xs text-emerald-400">↗</span>
+        </a>
+        <a href="#projetos" class="tech-card px-4 py-2.5 rounded-lg text-sm font-medium text-emerald-400 border-emerald-500/30 flex items-center gap-2">
+          <span>Swagger / OpenAPI</span>
+          <span class="font-mono text-xs">⚡</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: PROJETOS & ARQUITETURA (CARDS LADO A LADO) -->
+    <section id="projetos" class="space-y-10">
+      <div class="reveal space-y-2 border-b border-white/10 pb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">Engenharia & Sistemas</p>
+        <h2 class="text-3xl font-bold text-white">Projetos & Arquitetura</h2>
+        <p class="text-gray-400 text-sm">Topologia dos serviços, estratégias de resiliência, mensageria e métricas reais.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+        <!-- PROJETO 1 -->
+        <article class="reveal tech-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Java 21</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Kafka</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">Redis</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">PostgreSQL</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white">Motor de Pagamentos Assíncrono & Idempotente</h3>
+              <p class="text-sm text-gray-300">Processamento de transações financeiras de alta concorrência sem duplicidade.</p>
+            </div>
+
+            <!-- O Mermaid transforma o código do fluxo em um diagrama SVG. -->
+            <div class="architecture-diagram rounded-xl bg-obsidian/60 border border-white/10 p-4">
+              <p class="font-mono text-[11px] text-gray-400 mb-3">FLUXO OUTBOX + CACHE</p>
+              <pre class="mermaid" role="img" aria-label="Fluxo do gateway ao serviço de pagamentos, Redis, PostgreSQL, Kafka e Ledger.">flowchart LR
+  Client([Gateway]) --> API["Payment Service"]
+  API <--> Redis[(Redis)]
+  API --> DB[(PostgreSQL)]
+  DB -.-> Kafka{{Kafka}}
+  Kafka --> Consumer[Ledger]</pre>
+            </div>
+
+            <div class="bg-white/[0.03] rounded-lg p-4 border border-white/5">
+              <p class="font-mono text-xs text-emerald-400 mb-1.5">IMPACTO & ENGENHARIA</p>
+              <ul class="space-y-1 text-gray-300 list-disc list-inside text-xs leading-relaxed">
+                <li>Latência p99 reduzida de <strong>320ms para 110ms</strong> com lock otimista e Redis.</li>
+                <li>Padrão <strong>Transactional Outbox</strong> garantindo entrega sem perda de eventos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+            <a href="https://github.com" target="_blank" class="text-white hover:text-emerald-400 underline underline-offset-4">GitHub ↗</a>
+            <a href="#" class="text-emerald-400 hover:underline underline-offset-4">Swagger UI ⚡</a>
+            <a href="#" class="text-cyan-400 hover:underline underline-offset-4">Artigo Técnico</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="comunidade" class="space-y-8">
+      <div class="reveal space-y-2 border-b border-white/10 pb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-cyan-300">Conexão & Compartilhamento</p>
+        <h2 class="text-3xl font-bold text-white">Comunidades</h2>
+        <p class="text-gray-400 text-sm">Iniciativas para aprender em conjunto, compartilhar experiências e abrir caminhos na tecnologia.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <article id="debugtech" class="community-card community-card--debugtech tech-card rounded-2xl p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <span class="community-card__platform">INICIATIVA · ONLINE</span>
+            <span class="community-card__symbol" aria-hidden="true">#</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-semibold text-white">#DebugTech</h3>
+            <p class="text-sm leading-relaxed text-gray-300">Uma iniciativa de palestras, mentorias e mini workshops online. Reúne pessoas que são referência na área e quem está começando, para dar visibilidade a novos talentos e criar espaço para a troca de conhecimento com a comunidade.</p>
+          </div>
+          <a class="community-card__link" href="https://forms.gle/B9rTzn6cZ6uCxdBQA" target="_blank" rel="noopener noreferrer">
+            Participar da comunidade <span aria-hidden="true">↗</span>
+          </a>
+          <div class="community-card__profiles" aria-label="Perfil do #DebugTech">
+            <a href="https://www.instagram.com/debugtech.live/" target="_blank" rel="noopener noreferrer">Instagram · @debugtech.live <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article id="coders-java" class="community-card community-card--coders tech-card rounded-2xl p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <span class="community-card__platform">COMUNIDADE · JAVA</span>
+            <span class="community-card__symbol" aria-hidden="true">{ }</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-semibold text-white">Coders.java</h3>
+            <p class="text-sm leading-relaxed text-gray-300">Uma comunidade com eventos online e clube do livro, incentivando o aprendizado contínuo e a troca de experiências entre pessoas desenvolvedoras.</p>
+          </div>
+          <div class="community-card__profiles" aria-label="Perfil do Coders.java">
+            <a href="https://www.instagram.com/coders.jar/" target="_blank" rel="noopener noreferrer">Instagram · @coders.jar <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article id="engineersgirls" class="community-card community-card--engineersgirls tech-card rounded-2xl p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <span class="community-card__platform">COMUNIDADE · TECNOLOGIA</span>
+            <span class="community-card__symbol" aria-hidden="true">EG</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-semibold text-white">EngineersGirls</h3>
+            <p class="text-sm leading-relaxed text-gray-300">Uma iniciativa para apoiar mulheres que desejam entrar no mercado de tecnologia e se empoderar por meio do conhecimento e da empregabilidade.</p>
+          </div>
+          <div class="community-card__profiles" aria-label="Perfis do EngineersGirls">
+            <a href="https://www.instagram.com/engineersgirls/" target="_blank" rel="noopener noreferrer">Instagram · @engineersgirls <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/engineersgirls" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/company/engineersgirls" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="artigos" class="space-y-8">
+      <div class="reveal space-y-2 border-b border-white/10 pb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-violet-300">Ideias & Conhecimento</p>
+        <h2 class="text-3xl font-bold text-white">Artigos</h2>
+        <p class="text-gray-400 text-sm">Conteúdos sobre engenharia de software, boas práticas e arquitetura.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <a class="article-card article-card--linkedin reveal tech-card rounded-2xl p-6 flex flex-col gap-5"
+           href="https://www.linkedin.com/in/apinheira-tech/recent-activity/articles/"
+           target="_blank"
+           rel="noopener noreferrer">
+          <div class="flex items-center justify-between gap-4">
+            <span class="article-card__platform">LINKEDIN</span>
+            <span class="article-card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-semibold text-white">Artigos e publicações recentes</h3>
+            <p class="text-sm leading-relaxed text-gray-300">Acompanhe os conteúdos e reflexões sobre tecnologia compartilhados no perfil profissional.</p>
+          </div>
+          <span class="article-card__read-link">Ver artigos no LinkedIn <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="article-card article-card--devto reveal tech-card rounded-2xl p-6 flex flex-col gap-5"
+           href="https://dev.to/lady-java/solid-vs-clean-code-vs-clean-architecture-13pn#o-que-%C3%A9-clean-architecture"
+           target="_blank"
+           rel="noopener noreferrer">
+          <div class="flex items-center justify-between gap-4">
+            <span class="article-card__platform">DEV.TO | JAVA</span>
+            <span class="article-card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-semibold text-white">SOLID, Clean Code e Clean Architecture</h3>
+            <p class="text-sm leading-relaxed text-gray-300">Um guia de engenharia de software com Java: apresenta os princípios SOLID e Clean Code e compara Clean Architecture com MVC, microsserviços e arquitetura hexagonal.</p>
+          </div>
+          <span class="article-card__read-link">Ler artigo no DEV.to <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 px-6 py-8 text-center text-sm text-gray-500">
+    <p>&copy; <span id="current-year"></span> Simone Pinheiro. Desenvolvido com foco em arquitetura e tecnologia.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
