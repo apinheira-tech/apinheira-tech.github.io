@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="integral" x1="21" y1="10" x2="43" y2="55" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ddd6fe" />
+      <stop offset="1" stop-color="#a78bfa" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(32 32) scale(1.2) translate(-32 -32)">
+    <path d="M43 12h-4c-4 0-5 3-6 8l-7 25c-1 5-3 7-7 7h-3v-5h2c2 0 3-1 4-5l7-25c2-7 4-10 10-10h4v5h-2Z" fill="url(#integral)" />
+    <path d="M42 43c-2-2-7-2-7 1 0 2 7 2 7 5s-5 4-9 2" fill="none" stroke="#34d399" stroke-linecap="round" stroke-width="2.5" />
+  </g>
+</svg>
