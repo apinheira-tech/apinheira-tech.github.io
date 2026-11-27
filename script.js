@@ -7,7 +7,7 @@ if (yearElement) {
 const revealElements = document.querySelectorAll('.reveal');
 
 const hoverMenuCloseTimers = new WeakMap();
-const hoverMenus = document.querySelectorAll('.community-menu, .articles-menu');
+const hoverMenus = document.querySelectorAll('.community-menu, .articles-menu, .home-articles-menu');
 
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   hoverMenus.forEach((menu) => {

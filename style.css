@@ -93,6 +93,28 @@ a:focus-visible {
   display: none;
 }
 
+.home-articles-menu {
+  position: relative;
+}
+
+.home-articles-menu__trigger {
+  cursor: pointer;
+  list-style: none;
+}
+
+.home-articles-menu__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.home-articles-menu[open] .community-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.home-articles-menu .articles-menu__panel {
+  left: 0;
+  right: auto;
+}
+
 .articles-menu[open] .community-menu__chevron {
   transform: rotate(180deg);
 }
@@ -424,18 +446,13 @@ a:focus-visible {
     font-size: 0.75rem;
   }
 
-  .community-menu__panel {
-    position: fixed;
-    top: 5.75rem;
-    right: 1rem;
-    width: min(27rem, calc(100vw - 2rem));
-  }
-
+  .community-menu__panel,
   .articles-menu__panel {
     position: fixed;
     top: 5.75rem;
+    left: 1rem;
     right: 1rem;
-    width: min(27rem, calc(100vw - 2rem));
+    width: auto;
   }
 }
 
