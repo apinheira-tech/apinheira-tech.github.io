@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090810" />
-  <meta name="csrf-token" content="" />
   <meta name="description" content="Portfólio de Simone Pinheiro, desenvolvedora back-end Java especializada em microsserviços, mensageria e arquitetura em nuvem." />
   <title>Simone Pinheiro | Desenvolvedora Back-end Java Sênior</title>
   <link rel="canonical" href="https://apinheira-tech.github.io/" />
@@ -33,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Estilos personalizados do portfólio. -->
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 
   <!-- Tailwind é usado nas classes utilitárias da página. -->
   <script>
@@ -144,8 +143,9 @@
           </select>
         </label>
         <span id="language-status" class="language-status" role="status" aria-live="polite"></span>
-        <div id="google_translate_element" class="google-translate-host" aria-hidden="true"></div>
+        <div id="google_translate_element" class="google-translate-host" aria-hidden="true">        </div>
       </div>
+
     </div>
   </header>
 
@@ -494,6 +494,12 @@
               <span id="quote-service-error" class="quote-field__error"></span>
             </div>
 
+            <div id="quote-other-field" class="quote-field quote-field--full" hidden>
+              <label for="quote-other-scope">Descreva o outro escopo</label>
+              <input id="quote-other-scope" name="otherScope" type="text" maxlength="150" aria-describedby="quote-other-scope-error" disabled />
+              <span id="quote-other-scope-error" class="quote-field__error"></span>
+            </div>
+
             <div class="quote-field quote-field--full">
               <label for="quote-summary">Breve resumo da necessidade</label>
               <textarea id="quote-summary" name="summary" rows="5" maxlength="1000" required aria-describedby="quote-summary-hint quote-summary-error"></textarea>
@@ -524,6 +530,6 @@
     <p>&copy; <span id="current-year"></span> @apinheira-tech. Desenvolvido com foco em arquitetura e tecnologia.</p>
   </footer>
 
-  <script src="script.js?v=9" defer></script>
+  <script src="script.js?v=10" defer></script>
 </body>
 </html>

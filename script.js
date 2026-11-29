@@ -255,6 +255,8 @@ const quoteForm = document.querySelector('#quote-form');
 const quoteStatus = document.querySelector('#quote-status');
 const quoteSubmit = document.querySelector('#quote-submit');
 const quoteModeNote = document.querySelector('#quote-mode-note');
+const quoteOtherField = document.querySelector('#quote-other-field');
+const quoteOtherScope = document.querySelector('#quote-other-scope');
 const quoteStartedAt = { value: 0 };
 const quoteCooldownKey = 'quote-request-last-success';
 const quoteCooldownDuration = 60 * 1000;
@@ -297,11 +299,13 @@ function validateQuoteForm() {
   const name = quoteForm.elements.namedItem('name');
   const email = quoteForm.elements.namedItem('email');
   const serviceType = quoteForm.elements.namedItem('serviceType');
+  const otherScope = quoteForm.elements.namedItem('otherScope');
   const summary = quoteForm.elements.namedItem('summary');
   let valid = true;
 
   const normalizedName = name.value.trim();
   const normalizedEmail = email.value.trim();
+  const normalizedOtherScope = otherScope.value.trim();
   const normalizedSummary = summary.value.trim();
 
   const fields = [
@@ -311,6 +315,11 @@ function validateQuoteForm() {
       'Informe um e-mail válido com até 150 caracteres.'],
     [serviceType, quoteServiceTypes.has(serviceType.value),
       'Selecione um tipo de serviço da lista.'],
+    ...(serviceType.value === 'other'
+      ? [[otherScope, normalizedOtherScope.length > 0 && normalizedOtherScope.length <= 150
+        && quoteSummaryPattern.test(normalizedOtherScope) && !quoteControlCharacters.test(normalizedOtherScope),
+      'Descreva o outro escopo (até 150 caracteres).']]
+      : []),
     [summary, normalizedSummary.length > 0 && normalizedSummary.length <= 1000
       && quoteSummaryPattern.test(normalizedSummary) && !quoteControlCharacters.test(normalizedSummary),
     'Escreva um resumo válido com até 1.000 caracteres.'],
@@ -331,6 +340,7 @@ function validateQuoteForm() {
     name: normalizedName,
     email: normalizedEmail,
     serviceType: serviceType.value,
+    ...(serviceType.value === 'other' ? { otherScope: normalizedOtherScope } : {}),
     // Keep user text as untrusted plain data; JSON is transport, not an XSS/AI-injection defense.
     summary: normalizedSummary,
   };
@@ -417,6 +427,18 @@ async function submitQuoteRequest(payload) {
 if (quoteForm && quoteSubmit) {
   quoteSubmit.disabled = false;
 
+  quoteForm.elements.namedItem('serviceType').addEventListener('change', (event) => {
+    const showOtherScope = event.target.value === 'other';
+    quoteOtherField.hidden = !showOtherScope;
+    quoteOtherScope.disabled = !showOtherScope;
+    quoteOtherScope.required = showOtherScope;
+
+    if (!showOtherScope) {
+      quoteOtherScope.value = '';
+      setQuoteFieldError(quoteOtherScope, '');
+    }
+  });
+
   if (quoteApiEndpoint) {
     quoteModeNote.hidden = true;
   }
@@ -466,7 +488,7 @@ if (quoteForm && quoteSubmit) {
     }
 
     if (!quoteApiEndpoint) {
-      setQuoteStatus('Dados validados; nenhum dado foi enviado. Integração pendente.');
+      setQuoteStatus('Dados validados; nenhum dado foi enviado. Integração pendente. Entre em contato diretamente.');
       return;
     }
 
