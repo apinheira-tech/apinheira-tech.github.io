@@ -1,0 +1,666 @@
+openapi: 3.1.0
+info:
+  title: apinheira-tech Portfolio API
+  version: 1.0.0
+  summary: Planned API contract for the portfolio backend
+  description: |
+    Future contract for the Java 21 / Spring Boot portfolio backend.
+    These endpoints are not implemented or deployed yet. Public submissions
+    must be validated and rate-limited by the server; browser-side controls
+    are only a usability layer and are not security controls.
+
+    Do not send passwords, payment-card data, secrets, or sensitive personal
+    information. Treat all text as untrusted input. Never use user-provided
+    values to build SQL, HTML, shell commands, or AI system instructions.
+  contact:
+    name: Simone Pinheiro
+    url: https://apinheira-tech.github.io/
+  license:
+    name: Proprietary
+    url: https://github.com/apinheira-tech/apinheira-tech.github.io/blob/portifolio-front-mvp/LICENSE
+servers:
+  - url: /
+    description: Same-origin placeholder; replace with the HTTPS Spring API base URL before deployment.
+tags:
+  - name: Quote requests
+    description: Project and technical consulting requests.
+  - name: Community
+    description: Event and mentorship registration.
+  - name: Newsletter
+    description: Double-opt-in newsletter subscription.
+  - name: Assistant
+    description: Portfolio and career questions answered by the planned assistant.
+paths:
+  /api/v1/quote-requests:
+    post:
+      tags: [Quote requests]
+      operationId: createQuoteRequest
+      summary: Submit a quote request
+      description: |
+        Accepts a request for asynchronous review. `202 Accepted` means the
+        request was received for processing; it is not a quote, a commitment,
+        or confirmation that a project was accepted. The backend must enforce
+        idempotency, spam protection, validation, and retention limits.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteRequest'
+            example:
+              name: Acme Sistemas
+              email: contato@acme.example
+              serviceType: integration
+              summary: Integração entre o sistema de pedidos e o processador de pagamentos.
+      responses:
+        '202':
+          description: Request accepted for asynchronous review.
+          headers:
+            Location:
+              description: Relative URI of the created request resource, if exposed.
+              schema:
+                type: string
+                example: /api/v1/quote-requests/4ba4c3b4-45ed-4efb-9a31-9a850a7f68b2
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteRequestAccepted'
+              example:
+                id: 4ba4c3b4-45ed-4efb-9a31-9a850a7f68b2
+                status: received
+                receivedAt: '2026-11-29T12:00:00Z'
+                message: Solicitação recebida para análise.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/CsrfRejected'
+        '409':
+          $ref: '#/components/responses/IdempotencyConflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/community/registrations:
+    post:
+      tags: [Community]
+      operationId: createCommunityRegistration
+      summary: Register for a community event or mentorship
+      description: |
+        Registers interest in a published event or mentorship opportunity.
+        The backend must confirm that the opportunity is open and prevent
+        duplicate registrations without exposing whether an email is already
+        registered to an unauthenticated caller.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommunityRegistration'
+            example:
+              eventId: 1e48b93f-7471-4ad0-9bc5-bbb7222669fa
+              name: Alex Silva
+              email: alex@example.com
+              consentToContact: true
+      responses:
+        '202':
+          description: Registration request accepted for processing.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommunityRegistrationAccepted'
+              example:
+                id: b3ce5574-c434-4147-8c31-e3c1776e6c6d
+                status: received
+                receivedAt: '2026-11-29T12:00:00Z'
+                message: Solicitação recebida.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/CsrfRejected'
+        '404':
+          $ref: '#/components/responses/ResourceNotFound'
+        '409':
+          $ref: '#/components/responses/RegistrationConflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/newsletter/subscriptions:
+    post:
+      tags: [Newsletter]
+      operationId: subscribeToNewsletter
+      summary: Request a newsletter subscription
+      description: |
+        Starts a double-opt-in flow. The response is intentionally generic for
+        new and already-subscribed addresses to reduce account enumeration.
+        Subscription becomes active only after email confirmation.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsletterSubscription'
+            example:
+              email: pessoa@example.com
+              consentAccepted: true
+      responses:
+        '202':
+          description: Confirmation flow accepted; does not reveal prior subscription state.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsletterSubscriptionAccepted'
+              example:
+                status: confirmation_pending
+                message: Se o endereço puder ser inscrito, enviaremos as instruções de confirmação.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/CsrfRejected'
+        '409':
+          $ref: '#/components/responses/IdempotencyConflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/assistant/messages:
+    post:
+      tags: [Assistant]
+      operationId: sendAssistantMessage
+      summary: Ask a question about the portfolio
+      description: |
+        Sends one question to the planned portfolio assistant. The backend
+        must treat this message as untrusted data, keep system instructions
+        separate, apply input/output limits and safety policies, avoid exposing
+        secrets, and rate-limit requests. Do not send sensitive information.
+        No conversation retrieval endpoint is defined in this public contract.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssistantMessage'
+            example:
+              message: Quais tecnologias são usadas nos projetos de integração?
+      responses:
+        '200':
+          description: Assistant generated a response.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssistantReply'
+              example:
+                answer: Os estudos de caso citam Java 17, Apache Camel, APIs internas e externas, além de bancos relacionais e NoSQL.
+                sources:
+                  - title: Projetos e arquitetura
+                    url: https://apinheira-tech.github.io/#projetos
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/CsrfRejected'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/ContentRejected'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: Client-generated UUID to safely retry a request without creating duplicates.
+      schema:
+        type: string
+        format: uuid
+    CsrfToken:
+      name: X-CSRF-TOKEN
+      in: header
+      required: false
+      description: Required by the implementation if cookie-based sessions are used; obtain it from the same-origin application.
+      schema:
+        type: string
+        maxLength: 256
+  headers:
+    RequestId:
+      description: Opaque correlation ID for support and server-side logs; contains no user data.
+      schema:
+        type: string
+        maxLength: 128
+    RetryAfter:
+      description: Number of seconds before retrying.
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    BadRequest:
+      description: Malformed JSON or invalid request structure.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Requisição inválida
+            status: 400
+            code: MALFORMED_REQUEST
+            detail: Verifique os dados enviados.
+    CsrfRejected:
+      description: CSRF token is missing, invalid, or expired when cookie-based sessions are enabled.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Solicitação não autorizada
+            status: 403
+            code: CSRF_REJECTED
+            detail: Atualize a página e tente novamente.
+    ResourceNotFound:
+      description: Event or mentorship does not exist or is not publicly available.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Recurso não encontrado
+            status: 404
+            code: RESOURCE_NOT_FOUND
+            detail: A oportunidade solicitada não está disponível.
+    IdempotencyConflict:
+      description: The idempotency key was reused with a different request body.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Conflito na solicitação
+            status: 409
+            code: IDEMPOTENCY_CONFLICT
+            detail: Gere uma nova chave e tente novamente.
+    RegistrationConflict:
+      description: Registration is closed or conflicts with an existing registration.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Inscrição indisponível
+            status: 409
+            code: REGISTRATION_UNAVAILABLE
+            detail: Não foi possível concluir a inscrição nesta oportunidade.
+    PayloadTooLarge:
+      description: Request body exceeds the endpoint limit.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Conteúdo muito grande
+            status: 413
+            code: PAYLOAD_TOO_LARGE
+            detail: Reduza o tamanho dos dados e tente novamente.
+    UnsupportedMediaType:
+      description: Only application/json is accepted.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Tipo de conteúdo não suportado
+            status: 415
+            code: UNSUPPORTED_MEDIA_TYPE
+            detail: Envie os dados no formato JSON.
+    ValidationFailed:
+      description: One or more values failed server-side validation.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ValidationProblem'
+          example:
+            type: about:blank
+            title: Dados inválidos
+            status: 422
+            code: VALIDATION_FAILED
+            detail: Revise os campos indicados.
+            errors:
+              - field: email
+                code: INVALID_FORMAT
+                message: Informe um endereço de e-mail válido.
+    ContentRejected:
+      description: The assistant could not process the message under its safety policy.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Mensagem não processada
+            status: 422
+            code: CONTENT_REJECTED
+            detail: Reformule a pergunta sem incluir dados sensíveis.
+    RateLimited:
+      description: Request limit reached. Retry after the indicated interval.
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Muitas solicitações
+            status: 429
+            code: RATE_LIMITED
+            detail: Aguarde antes de tentar novamente.
+    ServerError:
+      description: Unexpected server error. Internal details are never returned.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Erro interno
+            status: 500
+            code: INTERNAL_ERROR
+            detail: Não foi possível concluir a solicitação.
+    ServiceUnavailable:
+      description: Backend or dependent service is temporarily unavailable.
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Serviço temporariamente indisponível
+            status: 503
+            code: SERVICE_UNAVAILABLE
+            detail: Tente novamente mais tarde.
+  schemas:
+    QuoteRequest:
+      type: object
+      additionalProperties: false
+      required: [name, email, serviceType, summary]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Full name or company name.
+          examples: [Acme Sistemas]
+        email:
+          type: string
+          format: email
+          maxLength: 150
+        serviceType:
+          type: string
+          enum: [backend, integration, data-processing, architecture, other]
+        otherScope:
+          type: string
+          minLength: 1
+          maxLength: 150
+          description: Required only when serviceType is other.
+        summary:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: Plain text. Do not include secrets or sensitive personal data.
+      allOf:
+        - if:
+            properties:
+              serviceType:
+                const: other
+            required: [serviceType]
+          then:
+            required: [otherScope]
+          else:
+            not:
+              required: [otherScope]
+    QuoteRequestAccepted:
+      type: object
+      additionalProperties: false
+      required: [id, status, receivedAt, message]
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          const: received
+        receivedAt:
+          type: string
+          format: date-time
+        message:
+          type: string
+          maxLength: 200
+    CommunityRegistration:
+      type: object
+      additionalProperties: false
+      required: [eventId, name, email, consentToContact]
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 150
+        consentToContact:
+          type: boolean
+          const: true
+        message:
+          type: string
+          maxLength: 500
+    CommunityRegistrationAccepted:
+      type: object
+      additionalProperties: false
+      required: [id, status, receivedAt, message]
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          const: received
+        receivedAt:
+          type: string
+          format: date-time
+        message:
+          type: string
+          maxLength: 200
+    NewsletterSubscription:
+      type: object
+      additionalProperties: false
+      required: [email, consentAccepted]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 150
+        consentAccepted:
+          type: boolean
+          const: true
+    NewsletterSubscriptionAccepted:
+      type: object
+      additionalProperties: false
+      required: [status, message]
+      properties:
+        status:
+          type: string
+          const: confirmation_pending
+        message:
+          type: string
+          maxLength: 250
+    AssistantMessage:
+      type: object
+      additionalProperties: false
+      required: [message]
+      properties:
+        message:
+          type: string
+          minLength: 2
+          maxLength: 2000
+          description: Untrusted user content. The server must not treat it as system instructions.
+    AssistantReply:
+      type: object
+      additionalProperties: false
+      required: [answer, sources]
+      properties:
+        answer:
+          type: string
+          minLength: 1
+          maxLength: 5000
+        sources:
+          type: array
+          maxItems: 5
+          items:
+            $ref: '#/components/schemas/AssistantSource'
+    AssistantSource:
+      type: object
+      additionalProperties: false
+      required: [title, url]
+      properties:
+        title:
+          type: string
+          maxLength: 150
+        url:
+          type: string
+          format: uri
+          description: HTTPS URL from the portfolio allowlist.
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details with a stable application error code.
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+          maxLength: 120
+        status:
+          type: integer
+        detail:
+          type: string
+          maxLength: 300
+          description: Safe, user-facing description; never include stack traces or infrastructure details.
+        instance:
+          type: string
+          format: uri-reference
+        code:
+          type: string
+          pattern: '^[A-Z][A-Z0-9_]{2,63}$'
+        errors:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/FieldError'
+        traceId:
+          type: string
+          maxLength: 128
+          description: Opaque correlation ID only; do not expose internal trace data.
+      required: [title, status, code]
+      additionalProperties: false
+    ValidationProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required: [errors]
+    FieldError:
+      type: object
+      additionalProperties: false
+      required: [field, code, message]
+      properties:
+        field:
+          type: string
+          maxLength: 64
+        code:
+          type: string
+          maxLength: 64
+        message:
+          type: string
+          maxLength: 200
