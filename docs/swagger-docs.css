@@ -183,6 +183,13 @@ main {
   caret-color: #111827;
 }
 
+.swagger-ui .filter input {
+  -webkit-text-fill-color: #111827 !important;
+  font: 500 1rem/1.5 Inter, ui-sans-serif, system-ui, sans-serif !important;
+  letter-spacing: normal;
+  text-align: left;
+}
+
 .swagger-ui input::placeholder,
 .swagger-ui textarea::placeholder {
   color: #6b7280 !important;
