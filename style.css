@@ -31,6 +31,45 @@ body {
   gap: 1.5rem;
 }
 
+.quote-cta,
+.quote-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #10b981, #34d399);
+  color: #07110e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.quote-cta {
+  min-height: 2.4rem;
+  padding: 0 0.85rem;
+  white-space: nowrap;
+}
+
+.quote-cta:hover,
+.quote-submit:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2);
+}
+
+.quote-cta:focus-visible,
+.quote-submit:focus-visible,
+.quote-field input:focus-visible,
+.quote-field select:focus-visible,
+.quote-field textarea:focus-visible {
+  outline: 2px solid #a7f3d0;
+  outline-offset: 3px;
+}
+
 .language-picker {
   display: inline-flex;
   align-items: center;
@@ -541,6 +580,164 @@ a:focus-visible {
   background: rgba(var(--community-glow), 0.15);
 }
 
+.quote-section {
+  scroll-margin-top: 7rem;
+}
+
+.quote-card {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.quote-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.quote-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.quote-field {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.quote-field--full {
+  grid-column: 1 / -1;
+}
+
+.quote-field label {
+  color: #f3f4f6;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.quote-field input,
+.quote-field select,
+.quote-field textarea {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(196, 181, 253, 0.25);
+  border-radius: 0.7rem;
+  background: rgba(7, 9, 14, 0.72);
+  color: #f9fafb;
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.quote-field input:hover,
+.quote-field select:hover,
+.quote-field textarea:hover {
+  border-color: rgba(196, 181, 253, 0.5);
+}
+
+.quote-field select option {
+  background: #171324;
+  color: #f9fafb;
+}
+
+.quote-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.quote-field__hint,
+.quote-field__error {
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.quote-field__hint {
+  color: #c4b5fd;
+}
+
+.quote-field__error {
+  min-height: 2.8em;
+  color: #fca5a5;
+}
+
+.quote-field [aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+.quote-form__honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.quote-form__actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+}
+
+.quote-submit {
+  min-height: 2.9rem;
+  min-width: 13rem;
+  padding: 0 1.15rem;
+  cursor: pointer;
+}
+
+.quote-submit:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.65);
+  opacity: 0.75;
+}
+
+.quote-submit__spinner {
+  display: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid rgba(7, 17, 14, 0.3);
+  border-top-color: #07110e;
+  border-radius: 50%;
+}
+
+.quote-submit.is-loading .quote-submit__spinner {
+  display: inline-block;
+  animation: quote-spinner 800ms linear infinite;
+}
+
+.quote-form__notice {
+  max-width: 42rem;
+  color: #d1d5db;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.quote-status {
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  color: #a7f3d0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.quote-status[data-state="error"] {
+  border-color: rgba(248, 113, 113, 0.25);
+  background: rgba(127, 29, 29, 0.12);
+  color: #fecaca;
+}
+
+@keyframes quote-spinner {
+  to { transform: rotate(360deg); }
+}
+
 @media (max-width: 640px) {
   header .site-header__inner {
     height: auto;
@@ -572,9 +769,15 @@ a:focus-visible {
     width: 100%;
     min-width: 0;
     flex: 1 1 100%;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-start;
     gap: 0.5rem;
     font-size: 0.75rem;
+  }
+
+  .quote-cta {
+    min-height: 2.2rem;
+    padding-inline: 0.7rem;
   }
 
   .language-picker {
@@ -595,6 +798,14 @@ a:focus-visible {
   header .site-nav {
     gap: 0.6rem;
     font-size: 0.68rem;
+  }
+
+  .quote-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quote-field--full {
+    grid-column: auto;
   }
 
   .community-menu__trigger {
@@ -670,5 +881,10 @@ a:focus-visible {
   .js-enabled .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .quote-submit.is-loading .quote-submit__spinner {
+    animation: none;
+    border-color: #07110e;
   }
 }

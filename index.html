@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090810" />
+  <meta name="csrf-token" content="" />
   <meta name="description" content="Portfólio de Simone Pinheiro, desenvolvedora back-end Java especializada em microsserviços, mensageria e arquitetura em nuvem." />
   <title>Simone Pinheiro | Desenvolvedora Back-end Java Sênior</title>
   <link rel="canonical" href="https://apinheira-tech.github.io/" />
@@ -32,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Estilos personalizados do portfólio. -->
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=8" />
 
   <!-- Tailwind é usado nas classes utilitárias da página. -->
   <script>
@@ -73,6 +74,7 @@
         <nav class="site-nav flex items-center gap-8 text-sm font-medium text-gray-400" aria-label="Navegação principal">
           <a href="#home" class="hover:text-white transition-colors">Home</a>
           <a href="#projetos" class="hover:text-white transition-colors">Projetos & Arquitetura</a>
+          <a class="quote-cta" href="#orcamento">Solicitar Orçamento</a>
           <details class="community-menu">
             <summary class="community-menu__trigger hover:text-white transition-colors">
               Comunidade
@@ -456,12 +458,72 @@
         </a>
       </div>
     </section>
+
+    <section id="orcamento" class="quote-section space-y-8" aria-labelledby="quote-title">
+      <div class="reveal space-y-2 border-b border-white/10 pb-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">Vamos conversar</p>
+        <h2 id="quote-title" class="text-3xl font-bold text-white">Solicitar Orçamento</h2>
+        <p class="text-gray-400 text-sm">Conte um pouco sobre o que você precisa. Os campos são validados no navegador; o envio será habilitado quando a integração segura com a API estiver disponível.</p>
+      </div>
+
+      <div class="quote-card tech-card rounded-2xl p-6 sm:p-8">
+        <form id="quote-form" class="quote-form" method="post" novalidate>
+          <div class="quote-form__grid">
+            <div class="quote-field">
+              <label for="quote-name">Nome completo ou empresa</label>
+              <input id="quote-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="quote-name-error" />
+              <span id="quote-name-error" class="quote-field__error"></span>
+            </div>
+
+            <div class="quote-field">
+              <label for="quote-email">E-mail corporativo</label>
+              <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="quote-email-error" />
+              <span id="quote-email-error" class="quote-field__error"></span>
+            </div>
+
+            <div class="quote-field quote-field--full">
+              <label for="quote-service">Tipo de serviço ou escopo</label>
+              <select id="quote-service" name="serviceType" required aria-describedby="quote-service-error">
+                <option value="">Selecione uma opção</option>
+                <option value="backend">Desenvolvimento back-end</option>
+                <option value="integration">Integração de sistemas e APIs</option>
+                <option value="data-processing">Processamento de dados e ETL</option>
+                <option value="architecture">Arquitetura e consultoria técnica</option>
+                <option value="other">Outro escopo</option>
+              </select>
+              <span id="quote-service-error" class="quote-field__error"></span>
+            </div>
+
+            <div class="quote-field quote-field--full">
+              <label for="quote-summary">Breve resumo da necessidade</label>
+              <textarea id="quote-summary" name="summary" rows="5" maxlength="1000" required aria-describedby="quote-summary-hint quote-summary-error"></textarea>
+              <span id="quote-summary-hint" class="quote-field__hint">Não inclua senhas, dados pessoais sensíveis ou informações confidenciais.</span>
+              <span id="quote-summary-error" class="quote-field__error"></span>
+            </div>
+          </div>
+
+          <div class="quote-form__honeypot" aria-hidden="true">
+            <label for="quote-website">Deixe este campo vazio</label>
+            <input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="quote-form__actions">
+            <button id="quote-submit" class="quote-submit" type="submit" disabled>
+              <span class="quote-submit__spinner" aria-hidden="true"></span>
+              <span class="quote-submit__label">Solicitar Orçamento</span>
+            </button>
+            <p id="quote-mode-note" class="quote-form__notice">Formulário em preparação: nesta versão, nenhum dado é enviado ou armazenado. A integração será conectada à API Java/Spring posteriormente.</p>
+          </div>
+          <p id="quote-status" class="quote-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="border-t border-white/10 px-6 py-8 text-center text-sm text-gray-500">
     <p>&copy; <span id="current-year"></span> @apinheira-tech. Desenvolvido com foco em arquitetura e tecnologia.</p>
   </footer>
 
-  <script src="script.js?v=6" defer></script>
+  <script src="script.js?v=9" defer></script>
 </body>
 </html>
