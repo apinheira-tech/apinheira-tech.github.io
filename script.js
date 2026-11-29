@@ -600,7 +600,7 @@ async function renderArchitectureDiagrams() {
       background: '#0E121B',
       primaryColor: '#171426',
       primaryTextColor: '#F3F4F6',
-      primaryBorderColor: '#10B981',
+      primaryBorderColor: '#4169E1',
       lineColor: '#38BDF8',
       secondaryColor: '#1E293B',
       tertiaryColor: '#07090E',

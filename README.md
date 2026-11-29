@@ -63,13 +63,13 @@ flowchart LR
 
     GH -. "Integração REST / SSE (Em breve)" .-> API
 
-    style MVP fill:#0E121B,stroke:#10B981,stroke-width:2px,color:#F3F4F6
-    style V2 fill:#0E121B,stroke:#06B6D4,stroke-width:2px,stroke-dasharray: 5 5,color:#F3F4F6
-    style GH fill:#111827,stroke:#10B981,color:#fff
-    style API fill:#111827,stroke:#06B6D4,color:#fff
+    style MVP fill:#0E121B,stroke:#4169E1,stroke-width:2px,color:#F3F4F6
+    style V2 fill:#0E121B,stroke:#00B4D8,stroke-width:2px,stroke-dasharray: 5 5,color:#F3F4F6
+    style GH fill:#111827,stroke:#4169E1,color:#fff
+    style API fill:#111827,stroke:#00B4D8,color:#fff
     style Chat fill:#1E293B,stroke:#38BDF8,color:#fff
     style News fill:#1E293B,stroke:#38BDF8,color:#fff
-    style DB fill:#07090E,stroke:#10B981,color:#fff
+    style DB fill:#07090E,stroke:#4169E1,color:#fff
 ```
 
 ---

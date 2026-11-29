@@ -13,8 +13,8 @@
   <meta property="og:title" content="Simone Pinheiro | Desenvolvedora Back-end Java Sênior" />
   <meta property="og:description" content="Conheça meu portfólio, projetos de arquitetura, artigos e comunidades de tecnologia. Veja também o roadmap de evolução com back-end, newsletter e assistente virtual." />
   <meta property="og:url" content="https://apinheira-tech.github.io/" />
-  <meta property="og:image" content="https://apinheira-tech.github.io/img/og-image.png" />
-  <meta property="og:image:secure_url" content="https://apinheira-tech.github.io/img/og-image.png" />
+  <meta property="og:image" content="https://apinheira-tech.github.io/img/og-image.png?v=2" />
+  <meta property="og:image:secure_url" content="https://apinheira-tech.github.io/img/og-image.png?v=2" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,9 +22,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Simone Pinheiro | Desenvolvedora Back-end Java Sênior" />
   <meta name="twitter:description" content="Portfólio, projetos de arquitetura, artigos e comunidades de tecnologia." />
-  <meta name="twitter:image" content="https://apinheira-tech.github.io/img/og-image.png" />
+  <meta name="twitter:image" content="https://apinheira-tech.github.io/img/og-image.png?v=2" />
   <meta name="twitter:image:alt" content="Diagrama do portfólio atual e roadmap de evolução do back-end Java." />
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=2" />
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=3" />
 
   <!-- Fontes para texto e trechos técnicos. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Estilos personalizados do portfólio. -->
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=15" />
 
   <!-- Tailwind é usado nas classes utilitárias da página. -->
   <script>
@@ -48,8 +48,9 @@
             colors: {
               obsidian: '#07090E',
               surface: '#0E121B',
-              accent: '#10B981',
-              cyanGlow: '#06B6D4',
+              accent: '#4169E1',
+              cyan: '#00B4D8',
+              sky: '#38BDF8',
             }
           }
         }
@@ -58,22 +59,21 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-grid antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="bg-cosmos antialiased selection:bg-accent/30 selection:text-sky">
 
   <!-- Navegação principal fixa. -->
   <header class="fixed top-0 w-full z-40 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
     <div class="site-header__inner max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#home" class="site-brand font-mono text-sm font-medium tracking-wider text-white">
-        <img class="brand-mark" src="img/brand-mark.png?v=2" alt="" width="56" height="56" aria-hidden="true" />
-        <span>apinheira<span class="text-emerald-400">-tech</span></span>
-        <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+        <img class="brand-mark" src="img/brand-mark.png?v=3" alt="" width="56" height="56" aria-hidden="true" />
+        <span>apinheira<span class="text-sky">-tech</span></span>
+        <span class="w-2 h-2 rounded-full bg-cyan status-dot"></span>
       </a>
 
       <div class="site-header__controls">
         <nav class="site-nav flex items-center gap-8 text-sm font-medium text-gray-400" aria-label="Navegação principal">
           <a href="#home" class="hover:text-white transition-colors">Home</a>
           <a href="#projetos" class="hover:text-white transition-colors">Projetos & Arquitetura</a>
-          <a class="quote-cta" href="#orcamento">Solicitar Orçamento</a>
           <details class="community-menu">
             <summary class="community-menu__trigger hover:text-white transition-colors">
               Comunidade
@@ -98,7 +98,8 @@
                 <span class="community-preview__link">Conheça a iniciativa <span aria-hidden="true">↓</span></span>
               </a>
               <a class="community-menu__form" href="https://forms.gle/B9rTzn6cZ6uCxdBQA" target="_blank" rel="noopener noreferrer">
-                Formulário da comunidade <span aria-hidden="true">↗</span>
+                <span>Formulário para participar da nossa comunidade e grupos de estudos</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </details>
@@ -125,6 +126,7 @@
               <a class="articles-menu__all" href="#artigos">Ver todos os resumos <span aria-hidden="true">↓</span></a>
             </div>
           </details>
+          <a class="quote-cta" href="#orcamento">Solicitar Orçamento</a>
         </nav>
 
         <label class="language-picker" for="site-language" title="A tradução automática é processada pelo Google Tradutor.">
@@ -153,11 +155,11 @@
 
     <!-- SEÇÃO 1: HOME & RESUMO EXECUTIVO -->
     <section id="home" class="reveal active space-y-8">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 font-mono text-xs backdrop-blur-sm">
-        <span>Java 8 | 11 | 17 | 21 |25+</span>
-        <span>•</span>
+      <div class="tech-stack-badge inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-xs backdrop-blur-sm" aria-label="Java 8, 11, 17, 21 e 25 ou superior; Spring Framework; Sistemas Distribuídos">
+        <span>Java 8 | 11 | 17 | 21 | 25+</span>
+        <span class="tech-stack-badge__separator" aria-hidden="true">•</span>
         <span>Spring Framework</span>
-        <span>•</span>
+        <span class="tech-stack-badge__separator" aria-hidden="true">•</span>
         <span>Sistemas Distribuídos</span>
       </div>
 
@@ -166,7 +168,8 @@
           Simone Pinheiro
         </h1>
         <p class="text-xl sm:text-2xl text-gray-300 font-light max-w-3xl leading-relaxed">
-          Desenvolvedora Back-end Java <span class="text-emerald-400 font-normal">|</span> Software Engineer, especialista em microsserviços com <strong class="text-white font-medium">Spring Boot</strong>, mensageria, arquitetura <strong class="text-white font-medium">multicloud</strong>, processamento ETL com Spring Batch e integração de sistemas.
+          <span class="professional-title">Desenvolvedora Back-end Java <span aria-hidden="true">|</span> Software Engineer</span>
+          <span>Especialista em microsserviços com <strong class="text-white font-medium">Spring Boot</strong>, mensageria, arquitetura <strong class="text-white font-medium">multicloud</strong>, processamento ETL com Spring Batch e integração de sistemas.</span>
         </p>
       </div>
 
@@ -180,11 +183,11 @@
       <!-- Métricas de impacto. -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
         <div class="tech-card rounded-xl p-6">
-          <p class="font-mono text-2xl font-bold text-emerald-400">-40%</p>
+          <p class="font-mono text-2xl font-bold text-accent">-40%</p>
           <p class="text-sm text-gray-300 mt-1">Redução na latência média de APIs críticas com cache distribuído em Redis.</p>
         </div>
         <div class="tech-card rounded-xl p-6">
-          <p class="font-mono text-2xl font-bold text-cyan-400">90%+</p>
+          <p class="font-mono text-2xl font-bold text-cyan">90%+</p>
           <p class="text-sm text-gray-300 mt-1">Cobertura de testes automatizados (unitários, integração com Testcontainers).</p>
         </div>
         <div class="tech-card rounded-xl p-6">
@@ -197,16 +200,16 @@
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <a href="https://github.com/apinheira-tech" target="_blank" rel="noopener noreferrer" class="tech-card px-4 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:text-white flex items-center gap-2">
           <span>GitHub</span>
-          <span class="font-mono text-xs text-emerald-400">↗</span>
+          <span class="font-mono text-xs text-sky">↗</span>
         </a>
         <a href="https://linkedin.com/in/apinheira-tech" target="_blank" rel="noopener noreferrer" class="tech-card px-4 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:text-white flex items-center gap-2">
           <span>LinkedIn</span>
-          <span class="font-mono text-xs text-emerald-400">↗</span>
+          <span class="font-mono text-xs text-sky">↗</span>
         </a>
         <details class="home-articles-menu">
           <summary class="home-articles-menu__trigger tech-card px-4 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:text-white flex items-center gap-2">
             <span>Artigos</span>
-            <svg class="community-menu__chevron text-emerald-400" aria-hidden="true" viewBox="0 0 16 16" fill="none">
+            <svg class="community-menu__chevron text-cyan" aria-hidden="true" viewBox="0 0 16 16" fill="none">
               <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </summary>
@@ -226,7 +229,7 @@
             <a class="articles-menu__all" href="#artigos">Ver todos os resumos <span aria-hidden="true">↓</span></a>
           </div>
         </details>
-        <a href="docs/" class="tech-card px-4 py-2.5 rounded-lg text-sm font-medium text-emerald-400 border-emerald-500/30 flex items-center gap-2" aria-label="Abrir documentação Swagger UI do contrato OpenAPI futuro">
+        <a href="docs/" class="home-docs-link tech-card px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2" aria-label="Abrir documentação Swagger UI do contrato OpenAPI futuro">
           <span>Swagger UI / OpenAPI</span>
           <span class="font-mono text-xs" aria-hidden="true">↗</span>
         </a>
@@ -236,7 +239,7 @@
     <!-- SEÇÃO 2: PROJETOS & ARQUITETURA (CARDS LADO A LADO) -->
     <section id="projetos" class="space-y-10">
       <div class="reveal space-y-2 border-b border-white/10 pb-6">
-        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">Engenharia & Sistemas</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-sky">Engenharia & Sistemas</p>
         <h2 class="text-3xl font-bold text-white">Projetos & Arquitetura</h2>
         <p class="text-gray-400 text-sm">Topologia dos serviços, estratégias de resiliência, mensageria e métricas reais.</p>
       </div>
@@ -248,8 +251,8 @@
           <div class="space-y-5">
             <div class="space-y-2">
               <div class="flex flex-wrap gap-2 font-mono text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Java 21</span>
-                <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Kafka</span>
+                <span class="px-2 py-0.5 rounded bg-accent/15 text-sky border border-accent/30">Java 21</span>
+                <span class="px-2 py-0.5 rounded bg-cyan/10 text-cyan border border-cyan/20">Kafka</span>
                 <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">Redis</span>
                 <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">PostgreSQL</span>
               </div>
@@ -269,7 +272,7 @@
             </div>
 
             <div class="bg-white/[0.03] rounded-lg p-4 border border-white/5">
-              <p class="font-mono text-xs text-emerald-400 mb-1.5">IMPACTO & ENGENHARIA</p>
+              <p class="font-mono text-xs text-sky mb-1.5">IMPACTO & ENGENHARIA</p>
               <ul class="space-y-1 text-gray-300 list-disc list-inside text-xs leading-relaxed">
                 <li>Latência p99 reduzida de <strong>320ms para 110ms</strong> com lock otimista e Redis.</li>
                 <li>Padrão <strong>Transactional Outbox</strong> garantindo entrega sem perda de eventos.</li>
@@ -278,9 +281,9 @@
           </div>
 
           <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-            <a href="https://github.com" target="_blank" class="text-white hover:text-emerald-400 underline underline-offset-4">GitHub ↗</a>
-            <a href="docs/" class="text-emerald-400 hover:underline underline-offset-4" aria-label="Abrir documentação Swagger UI do contrato OpenAPI futuro">Swagger UI · contrato futuro ↗</a>
-            <a href="#" class="text-cyan-400 hover:underline underline-offset-4">Artigo Técnico</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-white hover:text-sky underline underline-offset-4 transition-colors">GitHub ↗</a>
+            <a href="docs/" class="text-sky hover:text-cyan hover:underline underline-offset-4 transition-colors" aria-label="Abrir documentação Swagger UI do contrato OpenAPI futuro">Swagger UI · contrato futuro ↗</a>
+            <a href="#" class="text-cyan hover:text-sky hover:underline underline-offset-4 transition-colors">Artigo Técnico</a>
           </div>
         </article>
 
@@ -288,8 +291,8 @@
           <div class="space-y-5">
             <div class="space-y-4">
               <div class="flex flex-wrap gap-2 font-mono text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Java</span>
-                <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Spring Batch</span>
+                <span class="px-2 py-0.5 rounded bg-accent/15 text-sky border border-accent/30">Java</span>
+                <span class="px-2 py-0.5 rounded bg-cyan/10 text-cyan border border-cyan/20">Spring Batch</span>
                 <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">ETL</span>
                 <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">Pub/Sub</span>
               </div>
@@ -312,7 +315,7 @@
             </div>
           </div>
           <div class="bg-white/[0.03] rounded-lg p-4 border border-white/5">
-            <p class="font-mono text-xs text-emerald-400 mb-1.5">IMPACTO ESPERADO</p>
+            <p class="font-mono text-xs text-sky mb-1.5">IMPACTO ESPERADO</p>
             <ul class="space-y-1 text-gray-300 list-disc list-inside text-xs leading-relaxed">
               <li>Processamento em etapas com acompanhamento de execução, falhas e reprocessamentos.</li>
               <li>Integração desacoplada entre cargas ETL e consumidores por mensageria pub/sub.</li>
@@ -325,8 +328,8 @@
           <div class="space-y-5">
             <div class="space-y-4">
               <div class="flex flex-wrap gap-2 font-mono text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Java 17</span>
-                <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Apache Camel</span>
+                <span class="px-2 py-0.5 rounded bg-accent/15 text-sky border border-accent/30">Java 17</span>
+                <span class="px-2 py-0.5 rounded bg-cyan/10 text-cyan border border-cyan/20">Apache Camel</span>
                 <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">APIs</span>
                 <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">Pagamentos</span>
               </div>
@@ -349,7 +352,7 @@
             </div>
           </div>
           <div class="bg-white/[0.03] rounded-lg p-4 border border-white/5">
-            <p class="font-mono text-xs text-cyan-300 mb-1.5">IMPACTO ESPERADO</p>
+            <p class="font-mono text-xs text-sky mb-1.5">IMPACTO ESPERADO</p>
             <ul class="space-y-1 text-gray-300 list-disc list-inside text-xs leading-relaxed">
               <li>Centralização de rotas e regras de integração entre APIs internas e externas.</li>
               <li>Separação entre os sistemas de origem, processadoras de pagamento e persistência.</li>
@@ -364,12 +367,12 @@
 
     <section id="comunidade" class="space-y-8">
       <div class="reveal space-y-2 border-b border-white/10 pb-6">
-        <p class="font-mono text-xs uppercase tracking-widest text-cyan-300">Conexão & Compartilhamento</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-sky">Conexão & Compartilhamento</p>
         <h2 class="text-3xl font-bold text-white">Comunidades</h2>
         <p class="text-gray-400 text-sm">Iniciativas para aprender em conjunto, compartilhar experiências e abrir caminhos na tecnologia.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
         <article id="debugtech" class="community-card community-card--debugtech tech-card rounded-2xl p-6 flex flex-col gap-5">
           <div class="flex items-center justify-between gap-4">
             <span class="community-card__platform">INICIATIVA · ONLINE</span>
@@ -401,6 +404,36 @@
           </div>
         </article>
 
+        <article class="community-card community-card--study-groups tech-card rounded-2xl p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <span class="community-card__platform">APRENDIZADO EM GRUPO</span>
+            <svg class="community-card__java-icon" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+              <path d="M17 7c5 4-6 5-1 10m8-13c6 5-7 7-1 12m6-8c4 4-4 5-1 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M9 22h23l-2.4 8.5a3 3 0 0 1-2.9 2.2H14.3a3 3 0 0 1-2.9-2.2L9 22Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M32 24h2a3 3 0 0 1 0 6h-4M14 37h17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-semibold text-white">Grupos de estudo</h3>
+            <p class="text-sm leading-relaxed text-gray-300">Os encontros dos grupos acontecem pelo Discord. Para participar, preencha o formulário de inscrição; depois, acompanhe as orientações de acesso.</p>
+            <p class="study-topics__heading">Temas de estudo</p>
+            <ul class="study-topics">
+              <li>Java, Spring Framework e ecossistema</li>
+              <li>Inteligência artificial e cloud</li>
+              <li>Arquitetura de software e Clean Architecture</li>
+              <li>Clean Code</li>
+            </ul>
+            <figure class="study-books">
+              <img src="img/study-books.svg" alt="Livros que representam leituras concluídas: Refactoring, de Martin Fowler, e Java para iniciantes." width="680" height="210" loading="lazy" />
+              <figcaption><span>Leituras concluídas</span>Refactoring, de Martin Fowler · Java para iniciantes</figcaption>
+            </figure>
+          </div>
+          <a class="community-card__link" href="https://forms.gle/B9rTzn6cZ6uCxdBQA" target="_blank" rel="noopener noreferrer">
+            Preencher formulário de inscrição <span aria-hidden="true">↗</span>
+          </a>
+          <p class="community-card__contact">Ficou com dúvidas? Fale com a comunidade pelas <a href="https://www.instagram.com/coders.jar/" target="_blank" rel="noopener noreferrer">redes sociais</a>.</p>
+        </article>
+
         <article id="engineersgirls" class="community-card community-card--engineersgirls tech-card rounded-2xl p-6 flex flex-col gap-5">
           <div class="flex items-center justify-between gap-4">
             <span class="community-card__platform">COMUNIDADE · TECNOLOGIA</span>
@@ -417,6 +450,7 @@
           </div>
         </article>
       </div>
+
     </section>
 
     <section id="artigos" class="space-y-8">
@@ -461,7 +495,7 @@
 
     <section id="orcamento" class="quote-section space-y-8" aria-labelledby="quote-title">
       <div class="reveal space-y-2 border-b border-white/10 pb-6">
-        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">Vamos conversar</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-sky">Vamos conversar</p>
         <h2 id="quote-title" class="text-3xl font-bold text-white">Solicitar Orçamento</h2>
         <p class="text-gray-400 text-sm">Conte um pouco sobre o que você precisa. Os campos são validados no navegador; o envio será habilitado quando a integração segura com a API estiver disponível.</p>
       </div>
@@ -528,7 +562,12 @@
 
   <footer class="border-t border-white/10 px-6 py-8 text-center text-sm text-gray-500">
     <p>&copy; <span id="current-year"></span> @apinheira-tech. Desenvolvido com foco em arquitetura e tecnologia.</p>
-    <p class="mt-2"><a class="text-emerald-400 hover:underline underline-offset-4" href="docs/">Documentação da API futura (Swagger UI / OpenAPI)</a></p>
+    <p class="mt-3">
+      <a class="docs-footer-link" href="docs/">
+        <span>Documentação da API futura (Swagger UI / OpenAPI)</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </p>
   </footer>
 
   <script src="script.js?v=10" defer></script>
