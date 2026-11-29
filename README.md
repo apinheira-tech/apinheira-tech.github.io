@@ -9,7 +9,7 @@ Portfólio profissional de **Simone Pinheiro**, Desenvolvedora Back-end Java Sê
 * `index.html`: estrutura e conteúdo da página.
 * `style.css`: estilos e layout responsivo.
 * `script.js`: interações e inicialização dos diagramas Mermaid.
-* `img/`: favicon e imagem Open Graph usada nas prévias de compartilhamento.
+* `img/`: marca do cabeçalho, favicon e imagem Open Graph usada nas prévias de compartilhamento.
 
 ---
 
