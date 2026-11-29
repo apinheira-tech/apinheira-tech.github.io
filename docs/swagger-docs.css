@@ -40,11 +40,26 @@ a:focus-visible {
 }
 
 .docs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   color: #f9fafb;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
+}
+
+.docs-brand img {
+  flex: 0 0 auto;
+  border-radius: 0.55rem;
+  object-fit: contain;
+}
+
+.docs-brand .docs-brand__name {
+  color: #f9fafb;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .docs-brand span,
@@ -158,6 +173,25 @@ main {
 .swagger-ui .markdown p,
 .swagger-ui .markdown li {
   color: #d1d5db;
+}
+
+.swagger-ui input,
+.swagger-ui select,
+.swagger-ui textarea {
+  background-color: #fff !important;
+  color: #111827 !important;
+  caret-color: #111827;
+}
+
+.swagger-ui input::placeholder,
+.swagger-ui textarea::placeholder {
+  color: #6b7280 !important;
+  opacity: 1;
+}
+
+.swagger-ui select option {
+  background-color: #fff;
+  color: #111827;
 }
 
 .swagger-ui .scheme-container {
