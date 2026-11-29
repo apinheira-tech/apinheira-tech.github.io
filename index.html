@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://apinheira-tech.github.io/img/og-image.png" />
   <meta name="twitter:image:alt" content="Diagrama do portfólio atual e roadmap de evolução do back-end Java." />
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=2" />
-  
+
   <!-- Fontes para texto e trechos técnicos. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +64,9 @@
   <header class="fixed top-0 w-full z-40 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
     <div class="site-header__inner max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#home" class="font-mono text-sm font-medium tracking-wider text-white flex items-center gap-2">
-        <img class="brand-mark" src="img/brand-mark.png" alt="" width="44" height="44" aria-hidden="true" />
+        <!-- <img class="brand-mark" src="img/brand-mark.png" alt="" width="44" height="44" aria-hidden="true" /> -->
+        <img src="img/brand-mark.png" alt="Logo apinheira-tech" class="w-7 h-7 object-contain shrink-0" width="54" height="54" aria-hidden="true" />
+
         <span>apinheira<span class="text-emerald-400">-tech</span></span>
         <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
       </a>
@@ -262,7 +264,82 @@
           </div>
         </article>
 
+        <article class="project-overview-card tech-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Java</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Spring Batch</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">ETL</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">Pub/Sub</span>
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-xl font-semibold text-white">Processamento em Lote & ETL</h3>
+                <p class="text-sm leading-relaxed text-gray-300">Arquiteturas com Spring Batch para extração, transformação e carga de grandes volumes, integrando mensageria pub/sub e diferentes bancos de dados.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 font-mono text-[10px] text-gray-400">
+                <span>Sybase</span><span>PostgreSQL</span><span>SQL Server</span><span>MySQL</span>
+                <span>Cassandra</span><span>Redis</span><span>MongoDB</span>
+              </div>
+            </div>
+            <div class="architecture-diagram rounded-xl bg-obsidian/60 border border-white/10 p-4">
+              <p class="font-mono text-[11px] text-gray-400 mb-3">FLUXO ETL + PUB/SUB</p>
+              <pre class="mermaid" role="img" aria-label="Fluxo de ETL: bases de origem, processamento em etapas com Spring Batch, publicação de eventos e carga em destinos relacionais e NoSQL.">flowchart LR
+  Sources[(Bases de origem)] --> Batch[Spring Batch ETL]
+  Batch --> Events{{Pub/Sub}}
+  Events --> Relational[(Bancos relacionais)]
+  Events --> NoSQL[(Bancos NoSQL)]</pre>
+            </div>
+          </div>
+          <div class="bg-white/[0.03] rounded-lg p-4 border border-white/5">
+            <p class="font-mono text-xs text-emerald-400 mb-1.5">IMPACTO ESPERADO</p>
+            <ul class="space-y-1 text-gray-300 list-disc list-inside text-xs leading-relaxed">
+              <li>Processamento em etapas com acompanhamento de execução, falhas e reprocessamentos.</li>
+              <li>Integração desacoplada entre cargas ETL e consumidores por mensageria pub/sub.</li>
+              <li>Interoperabilidade entre fontes relacionais e destinos relacionais ou NoSQL.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-overview-card tech-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Java 17</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Apache Camel</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">APIs</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">Pagamentos</span>
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-xl font-semibold text-white">Integração de Sistemas</h3>
+                <p class="text-sm leading-relaxed text-gray-300">Integração de meios de pagamento e processadoras por meio de APIs internas e externas, conectando sistemas e fluxos de dados.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 font-mono text-[10px] text-gray-400">
+                <span>Relacionais</span><span>NoSQL</span><span>APIs internas</span><span>APIs externas</span>
+              </div>
+            </div>
+            <div class="architecture-diagram rounded-xl bg-obsidian/60 border border-white/10 p-4">
+              <p class="font-mono text-[11px] text-gray-400 mb-3">ROTEAMENTO DE INTEGRAÇÕES</p>
+              <pre class="mermaid" role="img" aria-label="Fluxo de integração: API interna, rota Apache Camel em Java 17, processadora de pagamento via API externa e persistência em bancos relacionais ou NoSQL.">flowchart LR
+  Internal[API interna] --> Camel["Apache Camel - Java 17"]
+  Camel --> Processor[Processadora]
+  Processor <--> External[API externa]
+  Camel --> Relational[(Banco relacional)]
+  Camel --> NoSQL[(Banco NoSQL)]</pre>
+            </div>
+          </div>
+          <div class="bg-white/[0.03] rounded-lg p-4 border border-white/5">
+            <p class="font-mono text-xs text-cyan-300 mb-1.5">IMPACTO ESPERADO</p>
+            <ul class="space-y-1 text-gray-300 list-disc list-inside text-xs leading-relaxed">
+              <li>Centralização de rotas e regras de integração entre APIs internas e externas.</li>
+              <li>Separação entre os sistemas de origem, processadoras de pagamento e persistência.</li>
+              <li>Flexibilidade para conectar diferentes bancos relacionais e NoSQL.</li>
+            </ul>
+          </div>
+        </article>
+
       </div>
+
     </section>
 
     <section id="comunidade" class="space-y-8">

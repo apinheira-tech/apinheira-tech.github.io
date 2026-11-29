@@ -54,6 +54,22 @@ body {
   box-shadow: 0 24px 48px -24px rgba(109, 40, 217, 0.38), inset 0 1px rgba(255, 255, 255, 0.12);
 }
 
+.project-overview-card {
+  min-height: 16rem;
+}
+
+.project-overview-card__link {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  color: #c4b5fd;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
