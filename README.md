@@ -10,6 +10,15 @@ Portfólio profissional de **Simone Pinheiro**, Desenvolvedora Back-end Java Sê
 * `style.css`: estilos e layout responsivo.
 * `script.js`: interações e inicialização dos diagramas Mermaid.
 * `img/`: marca do cabeçalho, favicon e imagem Open Graph usada nas prévias de compartilhamento.
+* `docs/openapi.yaml`: contrato OpenAPI 3.1 planejado para a futura API Spring Boot.
+* `docs/`: visualizador Swagger UI do contrato. A documentação é estática e não representa endpoints implantados.
+
+## Contrato OpenAPI
+
+* **Visualização publicada:** [apinheira-tech.github.io/docs/](https://apinheira-tech.github.io/docs/)
+* **Arquivo da especificação:** [docs/openapi.yaml](./docs/openapi.yaml)
+
+O contrato documenta cenários de sucesso e erros esperados para solicitações de orçamento, inscrições de comunidade, newsletter com double opt-in e assistente. Os endpoints ainda não existem: o Swagger UI mantém as operações de teste desabilitadas para evitar chamadas que aparentem funcionar sem backend.
 
 ## Solicitação de orçamento
 
