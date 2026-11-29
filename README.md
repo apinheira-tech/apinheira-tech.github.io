@@ -17,6 +17,7 @@ Portfólio profissional de **Simone Pinheiro**, Desenvolvedora Back-end Java Sê
 
 * **Visualização publicada:** [apinheira-tech.github.io/docs/](https://apinheira-tech.github.io/docs/)
 * **Arquivo da especificação:** [docs/openapi.yaml](./docs/openapi.yaml)
+* **Imagem de prévia para compartilhamento:** [docs/swagger-preview.png](./docs/swagger-preview.png)
 
 O contrato documenta cenários de sucesso e erros esperados para solicitações de orçamento, inscrições de comunidade, newsletter com double opt-in e assistente. Os endpoints ainda não existem: o Swagger UI mantém as operações de teste desabilitadas para evitar chamadas que aparentem funcionar sem backend.
 
