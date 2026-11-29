@@ -17,6 +17,19 @@ body {
   background-color: var(--page-background);
 }
 
+html.translated-ltr body,
+html.translated-rtl body {
+  top: 0 !important;
+}
+
+iframe.skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-menu-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+
 .site-brand {
   display: inline-flex;
   align-items: center;
