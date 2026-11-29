@@ -54,14 +54,20 @@ flowchart LR
         API["API Gateway / Spring Boot 3<br/>(Java 21)"]
         Chat["Assistente Virtual IA<br/>(Spring AI + RAG Carreira)"]
         News["Newsletter & Inscrições<br/>(Spring Batch + E-mail)"]
+        Actions["GitHub Actions agendado<br/>(consulta e atualiza JSON)"]
+        Feed[("Feed JSON estático<br/>publicado no GitHub Pages")]
+        Instagram["Instagram Graph API"]
         DB[("PostgreSQL<br/>Conteúdos & Eventos")]
 
         API --> Chat
         API --> News
+        Actions --> Instagram
+        Actions --> Feed
         API --> DB
     end
 
     GH -. "Integração REST / SSE (Em breve)" .-> API
+    GH --> Feed
 
     style MVP fill:#0E121B,stroke:#4169E1,stroke-width:2px,color:#F3F4F6
     style V2 fill:#0E121B,stroke:#00B4D8,stroke-width:2px,stroke-dasharray: 5 5,color:#F3F4F6
@@ -69,6 +75,9 @@ flowchart LR
     style API fill:#111827,stroke:#00B4D8,color:#fff
     style Chat fill:#1E293B,stroke:#38BDF8,color:#fff
     style News fill:#1E293B,stroke:#38BDF8,color:#fff
+    style Actions fill:#1E293B,stroke:#38BDF8,color:#fff
+    style Feed fill:#07090E,stroke:#00B4D8,color:#fff
+    style Instagram fill:#111827,stroke:#4169E1,color:#fff
     style DB fill:#07090E,stroke:#4169E1,color:#fff
 ```
 
@@ -77,6 +86,12 @@ flowchart LR
 ## 🚀 Próximos Passos (Back-end Java)
 
 * **API Centralizadora (Spring Boot):** Facilitar a inscrição em eventos, mentorias e centralizar os conteúdos das comunidades (**#DebugTech**, **Coders.java** e **EngineersGirls**).
+* **Feed automático do Instagram de EngineersGirls (possibilidade a avaliar):** Investigar se um workflow agendado do **GitHub Actions** pode consultar a **Instagram Graph API** e atualizar um arquivo JSON estático publicado pelo GitHub Pages com as três publicações mais recentes. O site poderia continuar inteiramente estático e ler esse arquivo; a atualização seria periódica, não em tempo real, e não exigiria manter um servidor Spring Boot sempre ligado.
+  * **Viabilidade técnica ainda não confirmada:** verificar requisitos vigentes da Meta, tipo de conta compatível, permissões, aprovação do aplicativo e disponibilidade/validade do token. Acesso à API não é garantido apenas por armazenar credenciais no GitHub.
+  * **Custo ainda não confirmado:** revisar os limites e termos atuais do GitHub Actions e da Meta para este repositório e volume de uso. A opção pode caber nas cotas gratuitas, mas isso não é garantido e os limites podem mudar.
+  * Guardar credenciais somente em **GitHub Actions Secrets**; nunca publicá-las no HTML, JavaScript ou JSON. Restringir permissões do workflow e definir tratamento para falha da consulta sem apagar o último feed válido.
+  * Como alternativa futura, se for necessário consultar sob demanda ou oferecer uma API, avaliar um serviço separado, por exemplo em **Java com Spring Boot**, hospedado em um provedor. Isso adiciona configuração, operação e possível custo de hospedagem.
+  * Até a viabilidade ser verificada e a automação implementada, manter o link para o perfil do Instagram; o feed automático ainda não está disponível.
 * **Formulário de solicitação de orçamento:** Conectar o formulário já disponível na seção `#orcamento` a um endpoint Spring Boot para validar e armazenar solicitações com segurança e, posteriormente, notificar sobre novos pedidos. No MVP atual, o formulário apenas valida os campos e não transmite nem persiste dados.
 * **Newsletter Automatizada:** Fluxo de cadastro e disparo periódico de artigos técnicos e novidades.
 * **Chat Interativo sobre Carreira & Portfólio:** Assistente integrado via **Spring AI** para responder dúvidas sobre as seções do site, decisões de arquitetura dos projetos e trajetória profissional.
