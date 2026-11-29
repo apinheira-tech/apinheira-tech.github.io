@@ -11,6 +11,19 @@ Portfólio profissional de **Simone Pinheiro**, Desenvolvedora Back-end Java Sê
 * `script.js`: interações e inicialização dos diagramas Mermaid.
 * `img/`: marca do cabeçalho, favicon e imagem Open Graph usada nas prévias de compartilhamento.
 
+## Solicitação de orçamento
+
+A seção `#orcamento` valida os campos no navegador, mas, enquanto o endpoint Spring não estiver configurado, **não envia nem armazena os dados**. O destino fica intencionalmente desabilitado em `script.js` (`quoteApiEndpoint`).
+
+Ao integrar a API:
+
+* Disponibilize o endpoint somente por HTTPS, preferencialmente na mesma origem, e injete um token CSRF vinculado à sessão em `<meta name="csrf-token">` quando usar autenticação por cookie.
+* Valide novamente tamanho, formato e valores permitidos no servidor; aplique rate limiting e controles anti-spam também no back-end. As proteções do navegador podem ser contornadas.
+* Trate o resumo como entrada não confiável. Use consultas parametrizadas/prepared statements; não concatene valores em SQL nem insira conteúdo do usuário em HTML. JSON e delimitadores, isoladamente, não evitam SQL injection, XSS ou prompt injection.
+* Não inclua segredos no JavaScript. Retorne respostas sem detalhes internos e configure CORS para origens explicitamente autorizadas, se a API não for same-origin.
+
+Configure uma Content Security Policy (CSP) como **cabeçalho HTTP** no servidor de hospedagem/API, ajustada às origens realmente usadas em produção. O GitHub Pages não permite definir esses cabeçalhos; uma política adicionada por `<meta>` é limitada e pode bloquear o Tailwind, Mermaid ou o tradutor externos usados atualmente. Para uma CSP mais estrita, migre esses recursos para assets próprios/build local e remova scripts inline antes de aplicar a política.
+
 ---
 
 ## 🏗️ Arquitetura do Projeto & Roadmap de Evolução
@@ -54,5 +67,6 @@ flowchart LR
 ## 🚀 Próximos Passos (Back-end Java)
 
 * **API Centralizadora (Spring Boot):** Facilitar a inscrição em eventos, mentorias e centralizar os conteúdos das comunidades (**#DebugTech**, **Coders.java** e **EngineersGirls**).
+* **Formulário de solicitação de orçamento:** Conectar o formulário já disponível na seção `#orcamento` a um endpoint Spring Boot para validar e armazenar solicitações com segurança e, posteriormente, notificar sobre novos pedidos. No MVP atual, o formulário apenas valida os campos e não transmite nem persiste dados.
 * **Newsletter Automatizada:** Fluxo de cadastro e disparo periódico de artigos técnicos e novidades.
 * **Chat Interativo sobre Carreira & Portfólio:** Assistente integrado via **Spring AI** para responder dúvidas sobre as seções do site, decisões de arquitetura dos projetos e trajetória profissional.
