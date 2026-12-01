@@ -50,10 +50,28 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.docs-brand img {
+.docs-brand__mark {
+  position: relative;
   flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.docs-brand__mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border-radius: 0.55rem;
   object-fit: contain;
+}
+
+.docs-brand__base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .docs-brand .docs-brand__name {

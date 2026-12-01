@@ -72,7 +72,6 @@ paths:
               discoverySource: linkedin
               projectTimeline: 1-3-months
               investmentRange: 10000-30000
-              challenge: Precisamos integrar o sistema de pedidos ao processador de pagamentos.
               followUpConsent: false
       responses:
         '202':
@@ -236,6 +235,7 @@ paths:
             example:
               leadId: 4ba4c3b4-45ed-4efb-9a31-9a850a7f68b2
               serviceType: integration
+              challenge: Precisamos integrar o sistema de pedidos ao processador de pagamentos.
               summary: Integração entre o sistema de pedidos e o processador de pagamentos.
       responses:
         '202':
@@ -643,7 +643,7 @@ components:
     QuoteLead:
       type: object
       additionalProperties: false
-      required: [clientType, contactName, email, phone, projectTimeline, challenge, followUpConsent]
+      required: [clientType, contactName, email, phone, projectTimeline, followUpConsent]
       properties:
         clientType:
           type: string
@@ -656,7 +656,7 @@ components:
           description: Required for business requesters; must be omitted for individuals.
         organizationType:
           type: string
-          enum: [mei, sole-proprietorship, ltda, sa, other, unknown]
+          enum: [mei, sole-proprietorship, ltda, sa, other]
           description: Legal entity category selected by the requester; not independently verified.
         organizationSize:
           type: string
@@ -685,6 +685,11 @@ components:
           type: string
           enum: [technology, financial-services, retail, healthcare, education, other]
           description: Optional organization or client area of activity.
+        industryDetails:
+          type: string
+          minLength: 1
+          maxLength: 150
+          description: Required when industry is other; must be omitted for other industry values.
         discoverySource:
           type: string
           enum: [search-engine, linkedin, instagram, referral, event-community, other]
@@ -702,11 +707,6 @@ components:
           type: string
           enum: [under-10000, 10000-30000, 30000-60000, over-60000]
           description: Optional estimated investment range in BRL; omitted when not provided.
-        challenge:
-          type: string
-          minLength: 1
-          maxLength: 1200
-          description: Plain-text description of the problem or need; do not include sensitive data.
         followUpConsent:
           type: boolean
           description: Explicit optional authorization for up to three service-related email reminders; false means no automated reminder sequence.
@@ -735,10 +735,20 @@ components:
           else:
             not:
               required: [discoverySourceDetails]
+        - if:
+            properties:
+              industry:
+                const: other
+            required: [industry]
+          then:
+            required: [industryDetails]
+          else:
+            not:
+              required: [industryDetails]
     QuoteRequest:
       type: object
       additionalProperties: false
-      required: [leadId, serviceType, summary]
+      required: [leadId, serviceType, challenge, summary]
       properties:
         leadId:
           type: string
@@ -752,6 +762,11 @@ components:
           minLength: 1
           maxLength: 150
           description: Required only when serviceType is other.
+        challenge:
+          type: string
+          minLength: 1
+          maxLength: 1200
+          description: Plain-text description of the problem or need; do not include sensitive data.
         summary:
           type: string
           minLength: 1

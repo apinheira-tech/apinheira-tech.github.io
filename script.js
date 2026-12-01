@@ -260,6 +260,9 @@ const quoteOtherScope = document.querySelector('#quote-other-scope');
 const quoteDiscoverySource = document.querySelector('#quote-discovery-source');
 const quoteDiscoverySourceDetailsField = document.querySelector('#quote-discovery-source-details-field');
 const quoteDiscoverySourceDetails = document.querySelector('#quote-discovery-source-details');
+const quoteIndustry = document.querySelector('#quote-industry');
+const quoteIndustryDetailsField = document.querySelector('#quote-industry-details-field');
+const quoteIndustryDetails = document.querySelector('#quote-industry-details');
 const quoteClientType = document.querySelector('#quote-client-type');
 const quoteOrganizationField = document.querySelector('#quote-organization-field');
 const quoteOrganizationName = document.querySelector('#quote-organization-name');
@@ -284,7 +287,6 @@ const quoteOrganizationTypes = new Set([
   'ltda',
   'sa',
   'other',
-  'unknown',
 ]);
 const quoteOrganizationSizes = new Set([
   'microentrepreneur',
@@ -371,16 +373,14 @@ function validateQuoteProfile() {
   const contactName = quoteForm.elements.namedItem('contactName');
   const email = quoteForm.elements.namedItem('email');
   const phone = quoteForm.elements.namedItem('phone');
-  const industry = quoteForm.elements.namedItem('industry');
+  const industryDetailsValue = quoteIndustryDetails.value.trim();
   const discoverySourceDetailsValue = quoteDiscoverySourceDetails.value.trim();
   const projectTimeline = quoteForm.elements.namedItem('projectTimeline');
   const investmentRange = quoteForm.elements.namedItem('investmentRange');
-  const challenge = quoteForm.elements.namedItem('challenge');
   const organizationName = quoteOrganizationName.value.trim();
   const normalizedContactName = contactName.value.trim();
   const normalizedEmail = email.value.trim();
   const normalizedPhone = phone.value.trim();
-  const normalizedChallenge = challenge.value.trim();
   const phoneDigits = normalizedPhone.replace(/\D/g, '');
   let valid = true;
 
@@ -397,8 +397,15 @@ function validateQuoteProfile() {
     'Informe um telefone com DDD e entre 10 e 15 dígitos.'],
     [projectTimeline, quoteProjectTimelines.has(projectTimeline.value),
       'Selecione uma previsão para o início do projeto.'],
-    [industry, !industry.value || quoteIndustries.has(industry.value),
+    [quoteIndustry, !quoteIndustry.value || quoteIndustries.has(quoteIndustry.value),
       'Selecione uma área de atuação válida.'],
+    ...(quoteIndustry.value === 'other'
+      ? [[quoteIndustryDetails, industryDetailsValue.length > 0
+        && industryDetailsValue.length <= 150
+        && quoteSummaryPattern.test(industryDetailsValue)
+        && !quoteControlCharacters.test(industryDetailsValue),
+      'Informe sua área de atuação em até 150 caracteres.']]
+      : []),
     [quoteDiscoverySource, !quoteDiscoverySource.value || quoteDiscoverySources.has(quoteDiscoverySource.value),
       'Selecione uma opção válida para informar como nos encontrou.'],
     ...(quoteDiscoverySource.value === 'other'
@@ -424,9 +431,6 @@ function validateQuoteProfile() {
         'Informe uma área ou função válida (até 100 caracteres).']]
         : [])]
       : []),
-    [challenge, normalizedChallenge.length > 0 && normalizedChallenge.length <= 1200
-      && quoteSummaryPattern.test(normalizedChallenge) && !quoteControlCharacters.test(normalizedChallenge),
-    'Descreva o problema ou desafio em até 1.200 caracteres.'],
   ];
 
   fields.forEach(([field, isValid, message]) => {
@@ -453,14 +457,14 @@ function validateQuoteProfile() {
     contactName: normalizedContactName,
     email: normalizedEmail,
     phone: normalizedPhone,
-    ...(industry.value ? { industry: industry.value } : {}),
+    ...(quoteIndustry.value ? { industry: quoteIndustry.value } : {}),
+    ...(quoteIndustry.value === 'other' ? { industryDetails: industryDetailsValue } : {}),
     ...(quoteDiscoverySource.value ? { discoverySource: quoteDiscoverySource.value } : {}),
     ...(quoteDiscoverySource.value === 'other'
       ? { discoverySourceDetails: discoverySourceDetailsValue }
       : {}),
     projectTimeline: projectTimeline.value,
     ...(investmentRange.value ? { investmentRange: investmentRange.value } : {}),
-    challenge: normalizedChallenge,
     followUpConsent: quoteForm.elements.namedItem('followUpConsent').checked,
   };
 }
@@ -468,10 +472,12 @@ function validateQuoteProfile() {
 function validateQuoteRequest() {
   const serviceType = quoteForm.elements.namedItem('serviceType');
   const otherScope = quoteForm.elements.namedItem('otherScope');
+  const challenge = quoteForm.elements.namedItem('challenge');
   const summary = quoteForm.elements.namedItem('summary');
   let valid = true;
 
   const normalizedOtherScope = otherScope.value.trim();
+  const normalizedChallenge = challenge.value.trim();
   const normalizedSummary = summary.value.trim();
 
   const fields = [
@@ -482,6 +488,9 @@ function validateQuoteRequest() {
         && quoteSummaryPattern.test(normalizedOtherScope) && !quoteControlCharacters.test(normalizedOtherScope),
       'Descreva o outro escopo (até 150 caracteres).']]
       : []),
+    [challenge, normalizedChallenge.length > 0 && normalizedChallenge.length <= 1200
+        && quoteSummaryPattern.test(normalizedChallenge) && !quoteControlCharacters.test(normalizedChallenge),
+    'Descreva o problema ou desafio em até 1.200 caracteres.'],
     [summary, normalizedSummary.length > 0 && normalizedSummary.length <= 1000
       && quoteSummaryPattern.test(normalizedSummary) && !quoteControlCharacters.test(normalizedSummary),
     'Escreva um resumo válido com até 1.000 caracteres.'],
@@ -501,6 +510,7 @@ function validateQuoteRequest() {
   return {
     serviceType: serviceType.value,
     ...(serviceType.value === 'other' ? { otherScope: normalizedOtherScope } : {}),
+    challenge: normalizedChallenge,
     // Keep user text as untrusted plain data; JSON is transport, not an XSS/AI-injection defense.
     summary: normalizedSummary,
   };
@@ -682,6 +692,18 @@ if (quoteForm && quoteSubmit) {
       setQuoteFieldError(quoteOrganizationType, '');
       setQuoteFieldError(quoteOrganizationSize, '');
       setQuoteFieldError(quoteContactRole, '');
+    }
+  });
+
+  quoteIndustry.addEventListener('change', (event) => {
+    const showDetails = event.target.value === 'other';
+    quoteIndustryDetailsField.hidden = !showDetails;
+    quoteIndustryDetails.disabled = !showDetails;
+    quoteIndustryDetails.required = showDetails;
+
+    if (!showDetails) {
+      quoteIndustryDetails.value = '';
+      setQuoteFieldError(quoteIndustryDetails, '');
     }
   });
 

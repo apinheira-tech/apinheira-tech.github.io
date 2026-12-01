@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Portfólio, projetos de arquitetura, artigos e comunidades de tecnologia." />
   <meta name="twitter:image" content="https://apinheira-tech.github.io/img/og-image.png?v=2" />
   <meta name="twitter:image:alt" content="Diagrama do portfólio atual e roadmap de evolução do back-end Java." />
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=3" />
+  <link rel="icon" type="image/png" href="img/favicon.png?v=1" />
 
   <!-- Fontes para texto e trechos técnicos. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Estilos personalizados do portfólio. -->
-  <link rel="stylesheet" href="style.css?v=19" />
+  <link rel="stylesheet" href="style.css?v=20" />
 
   <!-- Tailwind é usado nas classes utilitárias da página. -->
   <script>
@@ -65,7 +65,13 @@
   <header class="fixed top-0 w-full z-40 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
     <div class="site-header__inner max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#home" class="site-brand font-mono text-sm font-medium tracking-wider text-white">
-        <img class="brand-mark" src="img/brand-mark.png?v=3" alt="" width="56" height="56" aria-hidden="true" />
+        <span class="brand-mark-wrap" aria-hidden="true">
+          <img class="brand-mark" src="img/brand-mark.png?v=5" alt="" width="56" height="56" />
+          <svg class="brand-mark__base" viewBox="0 0 384 384" fill="none" focusable="false">
+            <path d="M116 343c7-13 18-13 26 0s19 13 27 0c-8-13-19-13-27 0s-19 13-26 0Z" stroke="#00b4d8" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" />
+            <text x="169" y="326" fill="#00b4d8" font-family="Georgia, serif" font-size="31" font-style="italic">s</text>
+          </svg>
+        </span>
         <span>apinheira<span class="text-sky">-tech</span></span>
         <span class="w-2 h-2 rounded-full bg-cyan status-dot"></span>
       </a>
@@ -551,7 +557,6 @@
                   <option value="ltda">Sociedade limitada (Ltda.)</option>
                   <option value="sa">Sociedade anônima (S.A.)</option>
                   <option value="other">Outro tipo</option>
-                  <option value="unknown">Não sei informar</option>
                 </select>
                 <span id="quote-organization-type-error" class="quote-field__error"></span>
               </div>
@@ -610,6 +615,12 @@
                 <span id="quote-industry-error" class="quote-field__error"></span>
               </div>
 
+              <div id="quote-industry-details-field" class="quote-field quote-field--full" hidden>
+                <label for="quote-industry-details">Qual é a sua área de atuação?</label>
+                <input id="quote-industry-details" name="industryDetails" type="text" maxlength="150" aria-describedby="quote-industry-details-error" disabled />
+                <span id="quote-industry-details-error" class="quote-field__error"></span>
+              </div>
+
               <div class="quote-field">
                 <label for="quote-discovery-source">Como nos encontrou? <span class="quote-field__optional">(opcional)</span></label>
                 <select id="quote-discovery-source" name="discoverySource" aria-describedby="quote-discovery-source-error">
@@ -657,13 +668,6 @@
               </div>
 
               <div class="quote-field quote-field--full">
-                <label for="quote-challenge">Qual problema, demanda ou desafio você quer resolver?</label>
-                <textarea id="quote-challenge" name="challenge" rows="4" maxlength="1200" required aria-describedby="quote-challenge-hint quote-challenge-error"></textarea>
-                <span id="quote-challenge-hint" class="quote-field__hint">Descreva o contexto sem incluir dados pessoais sensíveis, senhas ou informações confidenciais.</span>
-                <span id="quote-challenge-error" class="quote-field__error"></span>
-              </div>
-
-              <div class="quote-field quote-field--full">
                 <div class="quote-privacy-notice">
                   <strong>Privacidade e LGPD</strong>
                   <p>Esta demonstração estática valida os campos apenas no seu navegador: nada é enviado ou salvo. Quando a integração for ativada, os dados serão usados para avaliar e responder a esta solicitação. Antes disso, será publicado um aviso de privacidade com responsável pelo tratamento, canal para direitos, fundamento, prazo de retenção e demais informações aplicáveis.</p>
@@ -683,8 +687,15 @@
           <section id="quote-step-request" class="quote-step" data-quote-step="request" aria-labelledby="quote-request-title" hidden>
             <div class="quote-form__grid">
               <div class="quote-field quote-field--full">
-                <h3 id="quote-request-title" class="quote-step__title" tabindex="-1">Detalhes adicionais | escopo do projeto</h3>
-                <p class="quote-field__hint">A etapa anterior já descreveu o desafio. Aqui, conte um pouco mais sobre o escopo desejado.</p>
+                <h3 id="quote-request-title" class="quote-step__title" tabindex="-1">Detalhes da solicitação</h3>
+                <p class="quote-field__hint">Descreva o desafio, escolha o escopo e acrescente os detalhes da solicitação.</p>
+              </div>
+
+              <div class="quote-field quote-field--full">
+                <label for="quote-challenge">Qual problema, demanda ou desafio você quer resolver?</label>
+                <textarea id="quote-challenge" name="challenge" rows="4" maxlength="1200" required aria-describedby="quote-challenge-hint quote-challenge-error"></textarea>
+                <span id="quote-challenge-hint" class="quote-field__hint">Descreva o contexto sem incluir dados pessoais sensíveis, senhas ou informações confidenciais.</span>
+                <span id="quote-challenge-error" class="quote-field__error"></span>
               </div>
 
               <div class="quote-field quote-field--full">
@@ -743,6 +754,6 @@
     </p>
   </footer>
 
-  <script src="script.js?v=13" defer></script>
+  <script src="script.js?v=15" defer></script>
 </body>
 </html>
