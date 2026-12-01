@@ -257,9 +257,73 @@ const quoteSubmit = document.querySelector('#quote-submit');
 const quoteModeNote = document.querySelector('#quote-mode-note');
 const quoteOtherField = document.querySelector('#quote-other-field');
 const quoteOtherScope = document.querySelector('#quote-other-scope');
+const quoteDiscoverySource = document.querySelector('#quote-discovery-source');
+const quoteDiscoverySourceDetailsField = document.querySelector('#quote-discovery-source-details-field');
+const quoteDiscoverySourceDetails = document.querySelector('#quote-discovery-source-details');
+const quoteClientType = document.querySelector('#quote-client-type');
+const quoteOrganizationField = document.querySelector('#quote-organization-field');
+const quoteOrganizationName = document.querySelector('#quote-organization-name');
+const quoteOrganizationTypeField = document.querySelector('#quote-organization-type-field');
+const quoteOrganizationType = document.querySelector('#quote-organization-type');
+const quoteOrganizationSizeField = document.querySelector('#quote-organization-size-field');
+const quoteOrganizationSize = document.querySelector('#quote-organization-size');
+const quoteOrganizationHint = document.querySelector('#quote-organization-hint');
+const quoteContactRoleField = document.querySelector('#quote-contact-role-field');
+const quoteContactRole = document.querySelector('#quote-contact-role');
+const quoteContactRoleLabel = document.querySelector('#quote-contact-role-label');
+const quoteProfileStep = document.querySelector('#quote-step-profile');
+const quoteRequestStep = document.querySelector('#quote-step-request');
+const quoteNext = document.querySelector('#quote-next');
+const quoteBack = document.querySelector('#quote-back');
 const quoteStartedAt = { value: 0 };
 const quoteCooldownKey = 'quote-request-last-success';
 const quoteCooldownDuration = 60 * 1000;
+const quoteOrganizationTypes = new Set([
+  'mei',
+  'sole-proprietorship',
+  'ltda',
+  'sa',
+  'other',
+  'unknown',
+]);
+const quoteOrganizationSizes = new Set([
+  'microentrepreneur',
+  'microenterprise',
+  'small-business',
+  'medium-business',
+  'large-business',
+  'unknown',
+]);
+const quoteClientTypes = new Set(['individual', 'business']);
+const quoteIndustries = new Set([
+  'technology',
+  'financial-services',
+  'retail',
+  'healthcare',
+  'education',
+  'other',
+]);
+const quoteDiscoverySources = new Set([
+  'search-engine',
+  'linkedin',
+  'instagram',
+  'referral',
+  'event-community',
+  'other',
+]);
+const quoteProjectTimelines = new Set([
+  'immediate',
+  'within-1-month',
+  '1-3-months',
+  '3-6-months',
+  'exploring',
+]);
+const quoteInvestmentRanges = new Set([
+  'under-10000',
+  '10000-30000',
+  '30000-60000',
+  'over-60000',
+]);
 const quoteServiceTypes = new Set([
   'backend',
   'integration',
@@ -272,8 +336,16 @@ const quoteEmailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za
 const quoteSummaryPattern = /^[\p{L}\p{M}\p{N}\p{P}\p{S}\s]*$/u;
 const quoteControlCharacters = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/u;
 
-// Configure only with the HTTPS same-origin Spring API endpoint; never put credentials here.
+// Configure only public HTTPS API URLs here; never put credentials in the static site.
+const quoteLeadApiEndpoint = null;
 const quoteApiEndpoint = null;
+const quoteApiConfigured = Boolean(quoteLeadApiEndpoint && quoteApiEndpoint);
+let quoteCurrentStep = 'profile';
+let quoteLeadId = null;
+let quoteLeadProfileSnapshot = null;
+let quoteLeadIdempotencyKey = null;
+let quoteLeadUpdateIdempotencyKey = null;
+let quoteRequestIdempotencyKey = null;
 let quoteCooldownTimer;
 let quoteLastSuccess = 0;
 
@@ -295,24 +367,114 @@ function setQuoteFieldError(field, message) {
   }
 }
 
-function validateQuoteForm() {
-  const name = quoteForm.elements.namedItem('name');
+function validateQuoteProfile() {
+  const contactName = quoteForm.elements.namedItem('contactName');
   const email = quoteForm.elements.namedItem('email');
+  const phone = quoteForm.elements.namedItem('phone');
+  const industry = quoteForm.elements.namedItem('industry');
+  const discoverySourceDetailsValue = quoteDiscoverySourceDetails.value.trim();
+  const projectTimeline = quoteForm.elements.namedItem('projectTimeline');
+  const investmentRange = quoteForm.elements.namedItem('investmentRange');
+  const challenge = quoteForm.elements.namedItem('challenge');
+  const organizationName = quoteOrganizationName.value.trim();
+  const normalizedContactName = contactName.value.trim();
+  const normalizedEmail = email.value.trim();
+  const normalizedPhone = phone.value.trim();
+  const normalizedChallenge = challenge.value.trim();
+  const phoneDigits = normalizedPhone.replace(/\D/g, '');
+  let valid = true;
+
+  const fields = [
+    [quoteClientType, quoteClientTypes.has(quoteClientType.value),
+      'Selecione pessoa física ou pessoa jurídica.'],
+    [contactName, normalizedContactName.length > 0 && normalizedContactName.length <= 100
+      && quoteNamePattern.test(normalizedContactName),
+    'Informe o nome completo da pessoa responsável (até 100 caracteres).'],
+    [email, normalizedEmail.length <= 150 && quoteEmailPattern.test(normalizedEmail),
+      'Informe um e-mail válido com até 150 caracteres.'],
+    [phone, phoneDigits.length >= 10 && phoneDigits.length <= 15
+      && /^\+?[\d\s().-]+$/u.test(normalizedPhone),
+    'Informe um telefone com DDD e entre 10 e 15 dígitos.'],
+    [projectTimeline, quoteProjectTimelines.has(projectTimeline.value),
+      'Selecione uma previsão para o início do projeto.'],
+    [industry, !industry.value || quoteIndustries.has(industry.value),
+      'Selecione uma área de atuação válida.'],
+    [quoteDiscoverySource, !quoteDiscoverySource.value || quoteDiscoverySources.has(quoteDiscoverySource.value),
+      'Selecione uma opção válida para informar como nos encontrou.'],
+    ...(quoteDiscoverySource.value === 'other'
+      ? [[quoteDiscoverySourceDetails, discoverySourceDetailsValue.length > 0
+        && discoverySourceDetailsValue.length <= 150
+        && quoteSummaryPattern.test(discoverySourceDetailsValue)
+        && !quoteControlCharacters.test(discoverySourceDetailsValue),
+      'Descreva como nos encontrou em até 150 caracteres.']]
+      : []),
+    [investmentRange, !investmentRange.value || quoteInvestmentRanges.has(investmentRange.value),
+      'Selecione uma faixa de investimento válida.'],
+    ...(quoteClientType.value === 'business'
+      ? [[quoteOrganizationName, organizationName.length > 0 && organizationName.length <= 120
+        && quoteNamePattern.test(organizationName),
+      'Informe o nome da empresa (até 120 caracteres).'],
+      [quoteOrganizationType, quoteOrganizationTypes.has(quoteOrganizationType.value),
+        'Selecione o tipo de pessoa jurídica.'],
+      [quoteOrganizationSize, quoteOrganizationSizes.has(quoteOrganizationSize.value),
+        'Selecione o porte da empresa.'],
+      ...(quoteContactRole.value.trim()
+        ? [[quoteContactRole, quoteContactRole.value.trim().length <= 100
+          && quoteNamePattern.test(quoteContactRole.value.trim()),
+        'Informe uma área ou função válida (até 100 caracteres).']]
+        : [])]
+      : []),
+    [challenge, normalizedChallenge.length > 0 && normalizedChallenge.length <= 1200
+      && quoteSummaryPattern.test(normalizedChallenge) && !quoteControlCharacters.test(normalizedChallenge),
+    'Descreva o problema ou desafio em até 1.200 caracteres.'],
+  ];
+
+  fields.forEach(([field, isValid, message]) => {
+    setQuoteFieldError(field, isValid ? '' : message);
+    valid = valid && isValid;
+  });
+
+  if (!valid) {
+    fields.find(([, isValid]) => !isValid)?.[0].focus();
+    setQuoteStatus('Revise os campos destacados nesta etapa.', 'error');
+    return null;
+  }
+
+  return {
+    clientType: quoteClientType.value,
+    ...(quoteClientType.value === 'business' ? { organizationName } : {}),
+    ...(quoteClientType.value === 'business'
+      ? {
+        organizationType: quoteOrganizationType.value,
+        organizationSize: quoteOrganizationSize.value,
+        ...(quoteContactRole.value.trim() ? { contactRole: quoteContactRole.value.trim() } : {}),
+      }
+      : {}),
+    contactName: normalizedContactName,
+    email: normalizedEmail,
+    phone: normalizedPhone,
+    ...(industry.value ? { industry: industry.value } : {}),
+    ...(quoteDiscoverySource.value ? { discoverySource: quoteDiscoverySource.value } : {}),
+    ...(quoteDiscoverySource.value === 'other'
+      ? { discoverySourceDetails: discoverySourceDetailsValue }
+      : {}),
+    projectTimeline: projectTimeline.value,
+    ...(investmentRange.value ? { investmentRange: investmentRange.value } : {}),
+    challenge: normalizedChallenge,
+    followUpConsent: quoteForm.elements.namedItem('followUpConsent').checked,
+  };
+}
+
+function validateQuoteRequest() {
   const serviceType = quoteForm.elements.namedItem('serviceType');
   const otherScope = quoteForm.elements.namedItem('otherScope');
   const summary = quoteForm.elements.namedItem('summary');
   let valid = true;
 
-  const normalizedName = name.value.trim();
-  const normalizedEmail = email.value.trim();
   const normalizedOtherScope = otherScope.value.trim();
   const normalizedSummary = summary.value.trim();
 
   const fields = [
-    [name, normalizedName.length > 0 && normalizedName.length <= 100 && quoteNamePattern.test(normalizedName),
-      'Informe um nome ou empresa válido (até 100 caracteres).'],
-    [email, normalizedEmail.length <= 150 && quoteEmailPattern.test(normalizedEmail),
-      'Informe um e-mail válido com até 150 caracteres.'],
     [serviceType, quoteServiceTypes.has(serviceType.value),
       'Selecione um tipo de serviço da lista.'],
     ...(serviceType.value === 'other'
@@ -337,13 +499,35 @@ function validateQuoteForm() {
   }
 
   return {
-    name: normalizedName,
-    email: normalizedEmail,
     serviceType: serviceType.value,
     ...(serviceType.value === 'other' ? { otherScope: normalizedOtherScope } : {}),
     // Keep user text as untrusted plain data; JSON is transport, not an XSS/AI-injection defense.
     summary: normalizedSummary,
   };
+}
+
+function showQuoteStep(step) {
+  quoteCurrentStep = step;
+  const showProfile = step === 'profile';
+  const profileProgress = document.querySelector('#quote-progress-profile');
+  const requestProgress = document.querySelector('#quote-progress-request');
+
+  quoteProfileStep.hidden = !showProfile;
+  quoteRequestStep.hidden = showProfile;
+  profileProgress.classList.toggle('is-current', showProfile);
+  requestProgress.classList.toggle('is-current', !showProfile);
+
+  if (showProfile) {
+    profileProgress.setAttribute('aria-current', 'step');
+    requestProgress.removeAttribute('aria-current');
+  } else {
+    profileProgress.removeAttribute('aria-current');
+    requestProgress.setAttribute('aria-current', 'step');
+  }
+
+  (showProfile
+    ? document.querySelector('#quote-profile-title')
+    : document.querySelector('#quote-request-title')).focus();
 }
 
 function getQuoteCooldownRemaining() {
@@ -389,15 +573,30 @@ function startQuoteCooldown() {
   quoteCooldownTimer = window.setInterval(updateCooldown, 1000);
 }
 
-async function submitQuoteRequest(payload) {
-  const endpoint = new URL(quoteApiEndpoint, window.location.href);
+function createIdempotencyKey() {
+  // This protects retries; the persisted lead ID must always come from the API.
+  return typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : null;
+}
 
-  if (endpoint.protocol !== 'https:' || endpoint.origin !== window.location.origin) {
-    throw new Error('O endpoint precisa usar HTTPS e a mesma origem do site.');
+async function sendQuoteJson(endpointValue, payload, {
+  method = 'POST',
+  expectedStatus = 202,
+  idempotencyKey,
+} = {}) {
+  const endpoint = new URL(endpointValue, window.location.href);
+
+  if (endpoint.protocol !== 'https:') {
+    throw new Error('O endpoint precisa usar HTTPS.');
+  }
+  const headers = { 'Content-Type': 'application/json' };
+
+  if (idempotencyKey) {
+    headers['Idempotency-Key'] = idempotencyKey;
   }
 
-  const headers = { 'Content-Type': 'application/json' };
-  const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+  const csrfToken = endpoint.origin === window.location.origin
+    ? document.querySelector('meta[name="csrf-token"]')?.content
+    : null;
 
   if (csrfToken) {
     headers['X-CSRF-TOKEN'] = csrfToken;
@@ -407,25 +606,143 @@ async function submitQuoteRequest(payload) {
   const timeout = window.setTimeout(() => controller.abort(), 15000);
 
   try {
-    // The API must use prepared statements/parameterized queries; never concatenate these values into SQL.
     const response = await fetch(endpoint, {
-      method: 'POST',
-      credentials: 'same-origin',
+      method,
+      credentials: 'omit',
       headers,
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
 
-    if (!response.ok) {
+    if (response.status !== expectedStatus) {
       throw new Error('A solicitação não foi aceita pelo serviço.');
     }
+
+    return response.status === 204 ? null : response.json();
   } finally {
     window.clearTimeout(timeout);
   }
 }
 
+async function createQuoteLead(payload) {
+  const result = await sendQuoteJson(quoteLeadApiEndpoint, payload, {
+    idempotencyKey: quoteLeadIdempotencyKey,
+  });
+
+  if (!result || typeof result.id !== 'string'
+    || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(result.id)) {
+    throw new Error('A resposta do serviço não contém um identificador de lead válido.');
+  }
+
+  return result.id;
+}
+
+async function updateQuoteLead(payload) {
+  const endpoint = new URL(quoteLeadApiEndpoint, window.location.href);
+  endpoint.pathname = `${endpoint.pathname.replace(/\/$/u, '')}/${encodeURIComponent(quoteLeadId)}`;
+
+  await sendQuoteJson(endpoint.href, payload, {
+    method: 'PATCH',
+    expectedStatus: 200,
+    idempotencyKey: quoteLeadUpdateIdempotencyKey,
+  });
+}
+
+async function submitQuoteRequest(payload) {
+  return sendQuoteJson(quoteApiEndpoint, payload, {
+    idempotencyKey: quoteRequestIdempotencyKey,
+  });
+}
+
 if (quoteForm && quoteSubmit) {
-  quoteSubmit.disabled = false;
+  quoteClientType.addEventListener('change', (event) => {
+    const isBusiness = event.target.value === 'business';
+    quoteOrganizationField.hidden = !isBusiness;
+    quoteOrganizationTypeField.hidden = !isBusiness;
+    quoteOrganizationSizeField.hidden = !isBusiness;
+    quoteOrganizationHint.hidden = !isBusiness;
+    quoteContactRoleField.hidden = !isBusiness;
+    quoteOrganizationName.disabled = !isBusiness;
+    quoteOrganizationName.required = isBusiness;
+    quoteOrganizationType.disabled = !isBusiness;
+    quoteOrganizationType.required = isBusiness;
+    quoteOrganizationSize.disabled = !isBusiness;
+    quoteOrganizationSize.required = isBusiness;
+    quoteContactRole.disabled = !isBusiness;
+    quoteContactRoleLabel.textContent = isBusiness
+      ? 'da pessoa responsável pela contratação'
+      : 'da pessoa solicitante';
+
+    if (!isBusiness) {
+      quoteOrganizationName.value = '';
+      quoteOrganizationType.value = '';
+      quoteOrganizationSize.value = '';
+      quoteContactRole.value = '';
+      setQuoteFieldError(quoteOrganizationName, '');
+      setQuoteFieldError(quoteOrganizationType, '');
+      setQuoteFieldError(quoteOrganizationSize, '');
+      setQuoteFieldError(quoteContactRole, '');
+    }
+  });
+
+  quoteDiscoverySource.addEventListener('change', (event) => {
+    const showDetails = event.target.value === 'other';
+    quoteDiscoverySourceDetailsField.hidden = !showDetails;
+    quoteDiscoverySourceDetails.disabled = !showDetails;
+    quoteDiscoverySourceDetails.required = showDetails;
+
+    if (!showDetails) {
+      quoteDiscoverySourceDetails.value = '';
+      setQuoteFieldError(quoteDiscoverySourceDetails, '');
+    }
+  });
+
+  quoteNext.addEventListener('click', async () => {
+    const profile = validateQuoteProfile();
+    if (!profile) {
+      return;
+    }
+
+    if (quoteApiConfigured && (!quoteLeadId || JSON.stringify(profile) !== quoteLeadProfileSnapshot)) {
+      quoteNext.disabled = true;
+      quoteNext.setAttribute('aria-busy', 'true');
+      quoteNext.textContent = quoteLeadId ? 'Atualizando pré-qualificação…' : 'Registrando pré-qualificação…';
+      setQuoteStatus(quoteLeadId
+        ? 'Atualizando a pré-qualificação com segurança…'
+        : 'Registrando a pré-qualificação com segurança…');
+
+      try {
+        if (quoteLeadId) {
+          quoteLeadUpdateIdempotencyKey ??= createIdempotencyKey();
+          await updateQuoteLead(profile);
+          quoteLeadUpdateIdempotencyKey = null;
+        } else {
+          quoteLeadIdempotencyKey ??= createIdempotencyKey();
+          quoteLeadId = await createQuoteLead(profile);
+          quoteLeadIdempotencyKey = null;
+        }
+        quoteLeadProfileSnapshot = JSON.stringify(profile);
+      } catch (error) {
+        console.error('Não foi possível salvar a pré-qualificação.', error);
+        setQuoteStatus('Não foi possível salvar as alterações agora. Tente novamente mais tarde.', 'error');
+        return;
+      } finally {
+        quoteNext.disabled = false;
+        quoteNext.removeAttribute('aria-busy');
+        quoteNext.textContent = 'Continuar para a solicitação';
+      }
+    }
+
+    showQuoteStep('request');
+    setQuoteStatus(quoteLeadId
+      ? 'Etapa 1 de 2 concluída. Sua pré-qualificação foi registrada; continue com a solicitação.'
+      : 'Etapa 1 de 2 validada neste navegador. Nenhum dado foi enviado ou salvo.');
+  });
+
+  quoteBack.addEventListener('click', () => {
+    showQuoteStep('profile');
+    setQuoteStatus('Você pode revisar ou atualizar seu perfil.');
+  });
 
   quoteForm.elements.namedItem('serviceType').addEventListener('change', (event) => {
     const showOtherScope = event.target.value === 'other';
@@ -439,8 +756,13 @@ if (quoteForm && quoteSubmit) {
     }
   });
 
-  if (quoteApiEndpoint) {
+  if (quoteApiConfigured) {
     quoteModeNote.hidden = true;
+  }
+
+  if ((quoteApiEndpoint || quoteLeadApiEndpoint) && !quoteApiConfigured) {
+    quoteModeNote.hidden = false;
+    quoteModeNote.textContent = 'Configuração incompleta: os endpoints de pré-qualificação e solicitação precisam estar disponíveis juntos. Nenhum dado será enviado até ambos estarem configurados.';
   }
 
   quoteForm.addEventListener('focusin', () => {
@@ -462,11 +784,19 @@ if (quoteForm && quoteSubmit) {
   quoteForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const payload = validateQuoteForm();
-    if (!payload) {
+    if (quoteCurrentStep !== 'request') {
       return;
     }
 
+    const request = validateQuoteRequest();
+    if (!request) {
+      return;
+    }
+
+    const payload = {
+      ...request,
+      ...(quoteLeadId ? { leadId: quoteLeadId } : {}),
+    };
     const honeypot = quoteForm.elements.namedItem('website');
     if (honeypot.value) {
       setQuoteStatus('Não foi possível processar a solicitação.', 'error');
@@ -487,8 +817,14 @@ if (quoteForm && quoteSubmit) {
       return;
     }
 
-    if (!quoteApiEndpoint) {
-      setQuoteStatus('Dados validados; nenhum dado foi enviado. Integração pendente. Entre em contato diretamente.');
+    if (!quoteApiConfigured) {
+      setQuoteStatus('Solicitação validada apenas nesta página. Nenhum dado foi enviado ou salvo; a integração com a API ainda não está disponível.');
+      return;
+    }
+
+    if (!quoteLeadId) {
+      setQuoteStatus('A pré-qualificação ainda não foi registrada. Volte à etapa anterior e tente novamente.', 'error');
+      showQuoteStep('profile');
       return;
     }
 
@@ -499,11 +835,37 @@ if (quoteForm && quoteSubmit) {
     setQuoteStatus('Enviando sua solicitação…');
 
     try {
+      quoteRequestIdempotencyKey ??= createIdempotencyKey();
       await submitQuoteRequest(payload);
+      quoteRequestIdempotencyKey = null;
       quoteForm.reset();
+      quoteOrganizationField.hidden = true;
+      quoteOrganizationTypeField.hidden = true;
+      quoteOrganizationSizeField.hidden = true;
+      quoteContactRoleField.hidden = true;
+      quoteOrganizationName.disabled = true;
+      quoteOrganizationName.required = false;
+      quoteOrganizationType.disabled = true;
+      quoteOrganizationType.required = false;
+      quoteOrganizationSize.disabled = true;
+      quoteOrganizationSize.required = false;
+      quoteContactRole.disabled = true;
+      quoteContactRoleLabel.textContent = 'da pessoa solicitante';
+      quoteOtherField.hidden = true;
+      quoteOtherScope.disabled = true;
+      quoteOtherScope.required = false;
+      quoteLeadId = null;
+      quoteLeadProfileSnapshot = null;
+      quoteLeadIdempotencyKey = null;
+      quoteLeadUpdateIdempotencyKey = null;
+      showQuoteStep('profile');
       quoteStartedAt.value = 0;
       quoteForm.querySelectorAll('[aria-invalid]').forEach((field) => {
         field.removeAttribute('aria-invalid');
+        const errorElement = document.querySelector(`#${field.id}-error`);
+        if (errorElement) {
+          errorElement.textContent = '';
+        }
       });
       startQuoteCooldown();
       setQuoteStatus('Solicitação enviada. Obrigada pelo contato.');

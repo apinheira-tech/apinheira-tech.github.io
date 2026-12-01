@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Estilos personalizados do portfólio. -->
-  <link rel="stylesheet" href="style.css?v=17" />
+  <link rel="stylesheet" href="style.css?v=19" />
 
   <!-- Tailwind é usado nas classes utilitárias da página. -->
   <script>
@@ -507,63 +507,226 @@
       <div class="reveal space-y-2 border-b border-white/10 pb-6">
         <p class="font-mono text-xs uppercase tracking-widest text-sky">Vamos conversar</p>
         <h2 id="quote-title" class="text-3xl font-bold text-white">Solicitar Orçamento</h2>
-        <p class="text-gray-400 text-sm">Conte um pouco sobre o que você precisa. Os campos são validados no navegador; o envio será habilitado quando a integração segura com a API estiver disponível.</p>
+        <p class="text-gray-400 text-sm">São duas etapas rápidas: primeiro, algumas informações sobre seu perfil e contexto; depois, os detalhes da solicitação.</p>
       </div>
 
       <div class="quote-card tech-card rounded-2xl p-6 sm:p-8">
         <form id="quote-form" class="quote-form" method="post" novalidate>
-          <div class="quote-form__grid">
-            <div class="quote-field">
-              <label for="quote-name">Nome completo ou empresa</label>
-              <input id="quote-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="quote-name-error" />
-              <span id="quote-name-error" class="quote-field__error"></span>
+          <ol class="quote-progress" aria-label="Etapas do formulário">
+            <li id="quote-progress-profile" class="is-current" aria-current="step">
+              <span class="quote-progress__number">1</span>
+              <span>Seu perfil</span>
+            </li>
+            <li id="quote-progress-request">
+              <span class="quote-progress__number">2</span>
+              <span>Solicitação</span>
+            </li>
+          </ol>
+
+          <section id="quote-step-profile" class="quote-step" data-quote-step="profile" aria-labelledby="quote-profile-title">
+            <div class="quote-form__grid">
+              <div class="quote-field quote-field--full">
+                <h3 id="quote-profile-title" class="quote-step__title" tabindex="-1">Sobre você ou sua organização</h3>
+                <label for="quote-client-type">Você está solicitando como</label>
+                <select id="quote-client-type" name="clientType" required aria-describedby="quote-client-type-error">
+                  <option value="">Selecione uma opção</option>
+                  <option value="individual">Pessoa física (PF)</option>
+                  <option value="business">Pessoa jurídica (PJ)</option>
+                </select>
+                <span id="quote-client-type-error" class="quote-field__error"></span>
+              </div>
+
+              <div id="quote-organization-field" class="quote-field quote-field--full" hidden>
+                <label for="quote-organization-name">Nome da empresa</label>
+                <input id="quote-organization-name" name="organizationName" type="text" autocomplete="organization" maxlength="120" aria-describedby="quote-organization-name-error" disabled />
+                <span id="quote-organization-name-error" class="quote-field__error"></span>
+              </div>
+
+              <div id="quote-organization-type-field" class="quote-field" hidden>
+                <label for="quote-organization-type">Tipo de pessoa jurídica</label>
+                <select id="quote-organization-type" name="organizationType" aria-describedby="quote-organization-type-error" disabled>
+                  <option value="">Selecione uma opção</option>
+                  <option value="mei">MEI</option>
+                  <option value="sole-proprietorship">Empresário individual</option>
+                  <option value="ltda">Sociedade limitada (Ltda.)</option>
+                  <option value="sa">Sociedade anônima (S.A.)</option>
+                  <option value="other">Outro tipo</option>
+                  <option value="unknown">Não sei informar</option>
+                </select>
+                <span id="quote-organization-type-error" class="quote-field__error"></span>
+              </div>
+
+              <div id="quote-organization-size-field" class="quote-field" hidden>
+                <label for="quote-organization-size">Porte da empresa</label>
+                <select id="quote-organization-size" name="organizationSize" aria-describedby="quote-organization-size-error" disabled>
+                  <option value="">Selecione uma opção</option>
+                  <option value="microentrepreneur">Microempreendedor individual (MEI)</option>
+                  <option value="microenterprise">Microempresa (ME)</option>
+                  <option value="small-business">Empresa de pequeno porte (EPP)</option>
+                  <option value="medium-business">Média empresa</option>
+                  <option value="large-business">Grande empresa</option>
+                  <option value="unknown">Não sei informar</option>
+                </select>
+                <span id="quote-organization-size-error" class="quote-field__error"></span>
+              </div>
+              <p id="quote-organization-hint" class="quote-field__hint quote-field--full" hidden>Tipo e porte são autodeclarados para contextualizar a solicitação; não substituem classificação contábil ou orientação jurídica.</p>
+
+              <div class="quote-field">
+                <label for="quote-contact-name">Nome completo <span id="quote-contact-role-label">da pessoa solicitante</span></label>
+                <input id="quote-contact-name" name="contactName" type="text" autocomplete="name" maxlength="100" required aria-describedby="quote-contact-name-error" />
+                <span id="quote-contact-name-error" class="quote-field__error"></span>
+              </div>
+
+              <div id="quote-contact-role-field" class="quote-field" hidden>
+                <label for="quote-contact-role">Área ou função da pessoa responsável <span class="quote-field__optional">(opcional)</span></label>
+                <input id="quote-contact-role" name="contactRole" type="text" maxlength="100" aria-describedby="quote-contact-role-error" disabled />
+                <span id="quote-contact-role-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field">
+                <label for="quote-email">E-mail para contato</label>
+                <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="quote-email-error" />
+                <span id="quote-email-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field">
+                <label for="quote-phone">Telefone para contato</label>
+                <input id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(11) 99999-9999" required aria-describedby="quote-phone-hint quote-phone-error" />
+                <span id="quote-phone-hint" class="quote-field__hint">Inclua DDD; pode informar o código do país.</span>
+                <span id="quote-phone-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field">
+                <label for="quote-industry">Área de atuação <span class="quote-field__optional">(opcional)</span></label>
+                <select id="quote-industry" name="industry" aria-describedby="quote-industry-error">
+                  <option value="">Selecione uma opção</option>
+                  <option value="technology">Tecnologia</option>
+                  <option value="financial-services">Serviços financeiros</option>
+                  <option value="retail">Varejo e e-commerce</option>
+                  <option value="healthcare">Saúde</option>
+                  <option value="education">Educação</option>
+                  <option value="other">Outra área</option>
+                </select>
+                <span id="quote-industry-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field">
+                <label for="quote-discovery-source">Como nos encontrou? <span class="quote-field__optional">(opcional)</span></label>
+                <select id="quote-discovery-source" name="discoverySource" aria-describedby="quote-discovery-source-error">
+                  <option value="">Selecione uma opção</option>
+                  <option value="search-engine">Google ou outro buscador</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="referral">Indicação</option>
+                  <option value="event-community">Evento ou comunidade</option>
+                  <option value="other">Outro</option>
+                </select>
+                <span id="quote-discovery-source-error" class="quote-field__error"></span>
+              </div>
+
+              <div id="quote-discovery-source-details-field" class="quote-field quote-field--full" hidden>
+                <label for="quote-discovery-source-details">Conte como nos encontrou</label>
+                <input id="quote-discovery-source-details" name="discoverySourceDetails" type="text" maxlength="150" aria-describedby="quote-discovery-source-details-error" disabled />
+                <span id="quote-discovery-source-details-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field">
+                <label for="quote-timeline">Quando pretende iniciar?</label>
+                <select id="quote-timeline" name="projectTimeline" required aria-describedby="quote-timeline-error">
+                  <option value="">Selecione uma opção</option>
+                  <option value="immediate">Assim que possível</option>
+                  <option value="within-1-month">Em até 1 mês</option>
+                  <option value="1-3-months">Em 1 a 3 meses</option>
+                  <option value="3-6-months">Em 3 a 6 meses</option>
+                  <option value="exploring">Ainda estou avaliando</option>
+                </select>
+                <span id="quote-timeline-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field quote-field--full">
+                <label for="quote-investment-range">Faixa de investimento estimada <span class="quote-field__optional">(opcional)</span></label>
+                <select id="quote-investment-range" name="investmentRange" aria-describedby="quote-investment-range-hint quote-investment-range-error">
+                  <option value="">Prefiro conversar sobre isso</option>
+                  <option value="under-10000">Até R$ 10 mil</option>
+                  <option value="10000-30000">De R$ 10 mil a R$ 30 mil</option>
+                  <option value="30000-60000">De R$ 30 mil a R$ 60 mil</option>
+                  <option value="over-60000">Acima de R$ 60 mil</option>
+                </select>
+                <span id="quote-investment-range-hint" class="quote-field__hint">Opcional; ajuda a alinhar o escopo. Não informe dados financeiros ou bancários.</span>
+                <span id="quote-investment-range-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field quote-field--full">
+                <label for="quote-challenge">Qual problema, demanda ou desafio você quer resolver?</label>
+                <textarea id="quote-challenge" name="challenge" rows="4" maxlength="1200" required aria-describedby="quote-challenge-hint quote-challenge-error"></textarea>
+                <span id="quote-challenge-hint" class="quote-field__hint">Descreva o contexto sem incluir dados pessoais sensíveis, senhas ou informações confidenciais.</span>
+                <span id="quote-challenge-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field quote-field--full">
+                <div class="quote-privacy-notice">
+                  <strong>Privacidade e LGPD</strong>
+                  <p>Esta demonstração estática valida os campos apenas no seu navegador: nada é enviado ou salvo. Quando a integração for ativada, os dados serão usados para avaliar e responder a esta solicitação. Antes disso, será publicado um aviso de privacidade com responsável pelo tratamento, canal para direitos, fundamento, prazo de retenção e demais informações aplicáveis.</p>
+                </div>
+                <label class="quote-consent" for="quote-follow-up-consent">
+                  <input id="quote-follow-up-consent" name="followUpConsent" type="checkbox" value="true" aria-describedby="quote-follow-up-consent-hint" />
+                  <span>Autorizo receber até três e-mails sobre esta solicitação se eu não concluir o formulário: após 24 horas, 72 horas e 7 dias. Esta autorização é opcional e pode ser retirada a qualquer momento.</span>
+                </label>
+                <span id="quote-follow-up-consent-hint" class="quote-field__hint">Sem esta autorização, não haverá sequência automática de lembretes. Ela não é necessária para continuar a solicitação.</span>
+              </div>
             </div>
-
-            <div class="quote-field">
-              <label for="quote-email">E-mail corporativo</label>
-              <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="quote-email-error" />
-              <span id="quote-email-error" class="quote-field__error"></span>
+            <div class="quote-form__actions quote-step__actions">
+              <button id="quote-next" class="quote-submit" type="button">Continuar para a solicitação</button>
             </div>
+          </section>
 
-            <div class="quote-field quote-field--full">
-              <label for="quote-service">Tipo de serviço ou escopo</label>
-              <select id="quote-service" name="serviceType" required aria-describedby="quote-service-error">
-                <option value="">Selecione uma opção</option>
-                <option value="backend">Desenvolvimento back-end</option>
-                <option value="integration">Integração de sistemas e APIs</option>
-                <option value="data-processing">Processamento de dados e ETL</option>
-                <option value="architecture">Arquitetura e consultoria técnica</option>
-                <option value="other">Outro escopo</option>
-              </select>
-              <span id="quote-service-error" class="quote-field__error"></span>
+          <section id="quote-step-request" class="quote-step" data-quote-step="request" aria-labelledby="quote-request-title" hidden>
+            <div class="quote-form__grid">
+              <div class="quote-field quote-field--full">
+                <h3 id="quote-request-title" class="quote-step__title" tabindex="-1">Detalhes adicionais | escopo do projeto</h3>
+                <p class="quote-field__hint">A etapa anterior já descreveu o desafio. Aqui, conte um pouco mais sobre o escopo desejado.</p>
+              </div>
+
+              <div class="quote-field quote-field--full">
+                <label for="quote-service">Tipo de serviço ou escopo</label>
+                <select id="quote-service" name="serviceType" required aria-describedby="quote-service-error">
+                  <option value="">Selecione uma opção</option>
+                  <option value="backend">Desenvolvimento back-end</option>
+                  <option value="integration">Integração de sistemas e APIs</option>
+                  <option value="data-processing">Processamento de dados e ETL</option>
+                  <option value="architecture">Arquitetura e consultoria técnica</option>
+                  <option value="other">Outro escopo</option>
+                </select>
+                <span id="quote-service-error" class="quote-field__error"></span>
+              </div>
+
+              <div id="quote-other-field" class="quote-field quote-field--full" hidden>
+                <label for="quote-other-scope">Descreva o outro escopo</label>
+                <input id="quote-other-scope" name="otherScope" type="text" maxlength="150" aria-describedby="quote-other-scope-error" disabled />
+                <span id="quote-other-scope-error" class="quote-field__error"></span>
+              </div>
+
+              <div class="quote-field quote-field--full">
+                <label for="quote-summary">Detalhes adicionais do escopo</label>
+                <textarea id="quote-summary" name="summary" rows="5" maxlength="1000" required aria-describedby="quote-summary-hint quote-summary-error"></textarea>
+                <span id="quote-summary-hint" class="quote-field__hint">Não inclua senhas, dados pessoais sensíveis ou informações confidenciais.</span>
+                <span id="quote-summary-error" class="quote-field__error"></span>
+              </div>
             </div>
-
-            <div id="quote-other-field" class="quote-field quote-field--full" hidden>
-              <label for="quote-other-scope">Descreva o outro escopo</label>
-              <input id="quote-other-scope" name="otherScope" type="text" maxlength="150" aria-describedby="quote-other-scope-error" disabled />
-              <span id="quote-other-scope-error" class="quote-field__error"></span>
+            <div class="quote-form__honeypot" aria-hidden="true">
+              <label for="quote-website">Deixe este campo vazio</label>
+              <input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
-
-            <div class="quote-field quote-field--full">
-              <label for="quote-summary">Breve resumo da necessidade</label>
-              <textarea id="quote-summary" name="summary" rows="5" maxlength="1000" required aria-describedby="quote-summary-hint quote-summary-error"></textarea>
-              <span id="quote-summary-hint" class="quote-field__hint">Não inclua senhas, dados pessoais sensíveis ou informações confidenciais.</span>
-              <span id="quote-summary-error" class="quote-field__error"></span>
+            <div class="quote-form__actions quote-step__actions">
+              <button id="quote-back" class="quote-back" type="button">Voltar</button>
+              <button id="quote-submit" class="quote-submit" type="submit">
+                <span class="quote-submit__spinner" aria-hidden="true"></span>
+                <span class="quote-submit__label">Solicitar Orçamento</span>
+              </button>
             </div>
-          </div>
+            <p id="quote-mode-note" class="quote-form__notice">Demonstração estática: os campos são validados no navegador, mas nenhum lead ou solicitação é enviado ou armazenado. A integração depende da API futura.</p>
+          </section>
 
-          <div class="quote-form__honeypot" aria-hidden="true">
-            <label for="quote-website">Deixe este campo vazio</label>
-            <input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div class="quote-form__actions">
-            <button id="quote-submit" class="quote-submit" type="submit" disabled>
-              <span class="quote-submit__spinner" aria-hidden="true"></span>
-              <span class="quote-submit__label">Solicitar Orçamento</span>
-            </button>
-            <p id="quote-mode-note" class="quote-form__notice">Formulário em preparação: nesta versão, nenhum dado é enviado ou armazenado. A integração será conectada à API Java/Spring posteriormente.</p>
-          </div>
           <p id="quote-status" class="quote-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
       </div>
@@ -580,6 +743,6 @@
     </p>
   </footer>
 
-  <script src="script.js?v=10" defer></script>
+  <script src="script.js?v=13" defer></script>
 </body>
 </html>

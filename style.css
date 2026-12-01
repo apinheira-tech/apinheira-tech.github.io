@@ -910,6 +910,61 @@ a:focus-visible {
   gap: 1.5rem;
 }
 
+.quote-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: #94a3b8;
+  font-size: 0.78rem;
+  list-style: none;
+}
+
+.quote-progress li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quote-progress li.is-current {
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.quote-progress__number {
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 50%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+}
+
+.quote-progress li.is-current .quote-progress__number {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.quote-step[hidden] {
+  display: none;
+}
+
+.quote-step__title {
+  margin: 0;
+  color: #f9fafb;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.quote-step__title:focus {
+  outline: none;
+}
+
 .quote-form__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -948,6 +1003,53 @@ a:focus-visible {
   transition: border-color 180ms ease, background-color 180ms ease;
 }
 
+.quote-field input[type="checkbox"] {
+  width: 1.05rem;
+  min-width: 1.05rem;
+  min-height: 1.05rem;
+  height: 1.05rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  accent-color: #4169e1;
+  cursor: pointer;
+}
+
+.quote-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: #d1d5db;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.quote-consent:focus-within input {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.quote-privacy-notice {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 0.7rem;
+  background: rgba(56, 189, 248, 0.055);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.quote-privacy-notice strong {
+  color: #bae6fd;
+  font-size: 0.8rem;
+}
+
+.quote-privacy-notice p {
+  margin: 0;
+}
+
 .quote-field input:hover,
 .quote-field select:hover,
 .quote-field textarea:hover {
@@ -974,6 +1076,12 @@ a:focus-visible {
   color: #c4b5fd;
 }
 
+.quote-field__optional {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
 .quote-field__error {
   min-height: 2.8em;
   color: #fca5a5;
@@ -995,6 +1103,38 @@ a:focus-visible {
   display: grid;
   justify-items: start;
   gap: 0.8rem;
+}
+
+.quote-step__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.quote-back {
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e5e7eb;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.quote-back:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.quote-back:focus-visible,
+.quote-next:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
 }
 
 .quote-submit {

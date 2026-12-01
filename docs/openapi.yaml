@@ -22,6 +22,8 @@ servers:
   - url: /
     description: Same-origin placeholder; replace with the HTTPS Spring API base URL before deployment.
 tags:
+  - name: Quote leads
+    description: Pre-qualification and optionally authorized follow-up.
   - name: Quote requests
     description: Project and technical consulting requests.
   - name: Community
@@ -31,16 +33,197 @@ tags:
   - name: Assistant
     description: Portfolio and career questions answered by the planned assistant.
 paths:
+  /api/v1/quote-leads:
+    post:
+      tags: [Quote leads]
+      operationId: createQuoteLead
+      summary: Create a pre-qualified quote lead
+      description: |
+        Creates a lead when the visitor completes the pre-qualification step,
+        before a complete quote request exists. Collect only the fields needed
+        to respond. The optional followUpConsent must be explicit, unchecked
+        by default, and separate from processing the quote inquiry. Only if it
+        is true may the backend schedule up to three service-related reminders
+        at 24 hours, 72 hours, and 7 days while the quote request remains
+        incomplete. Cancel pending reminders when a request is completed,
+        consent is withdrawn, or the lead is otherwise no longer eligible.
+        The backend owns timestamps, consent evidence/version, retention,
+        suppression, and delivery; never trust a client-supplied timestamp.
+        This contract is not an implemented service or legal guarantee.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteLead'
+            example:
+              clientType: business
+              organizationName: Acme Sistemas
+              organizationType: ltda
+              organizationSize: small-business
+              contactName: Alex Silva
+              contactRole: Tecnologia
+              email: alex@example.com
+              phone: '+5511999999999'
+              industry: technology
+              discoverySource: linkedin
+              projectTimeline: 1-3-months
+              investmentRange: 10000-30000
+              challenge: Precisamos integrar o sistema de pedidos ao processador de pagamentos.
+              followUpConsent: false
+      responses:
+        '202':
+          description: Pre-qualification received; no quote request has been submitted yet.
+          headers:
+            Location:
+              description: Relative URI of the created lead.
+              schema:
+                type: string
+                example: /api/v1/quote-leads/4ba4c3b4-45ed-4efb-9a31-9a850a7f68b2
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteLeadAccepted'
+              example:
+                id: 4ba4c3b4-45ed-4efb-9a31-9a850a7f68b2
+                status: in_progress
+                createdAt: '2026-12-01T12:00:00Z'
+                message: Pré-qualificação recebida.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/CsrfRejected'
+        '409':
+          $ref: '#/components/responses/IdempotencyConflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/quote-leads/{leadId}/follow-up-opt-out:
+    post:
+      tags: [Quote leads]
+      operationId: withdrawQuoteLeadFollowUpConsent
+      summary: Withdraw consent for quote follow-up emails
+      description: |
+        Stops any pending reminder sequence for this lead. The email link must
+        use a single-purpose, expiring token; do not put personal data or a
+        reusable access token in the URL. Return a generic response that does
+        not disclose whether the lead exists. Record the withdrawal server-side
+        and suppress queued messages before the next delivery.
+      parameters:
+        - name: leadId
+          in: path
+          required: true
+          description: Server-issued quote lead identifier.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteLeadFollowUpOptOut'
+      responses:
+        '202':
+          description: Request accepted; response does not disclose lead existence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteLeadFollowUpOptOutAccepted'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/quote-leads/{leadId}:
+    patch:
+      tags: [Quote leads]
+      operationId: updateQuoteLead
+      summary: Update an in-progress pre-qualification
+      description: |
+        Updates the lead when a visitor returns from step 2 to edit step 1.
+        The backend must reject changes after the lead is converted or closed,
+        record consent changes, cancel pending reminders immediately when
+        followUpConsent becomes false, and schedule reminders only after
+        explicit authorization. Do not reset or extend an existing sequence
+        without a documented policy. The client must use the server-issued
+        leadId; browser-generated UUIDs are only optional idempotency keys.
+      parameters:
+        - name: leadId
+          in: path
+          required: true
+          description: Server-issued quote lead identifier.
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteLead'
+      responses:
+        '200':
+          description: In-progress lead updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteLeadAccepted'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/ResourceNotFound'
+        '409':
+          $ref: '#/components/responses/IdempotencyConflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
   /api/v1/quote-requests:
     post:
       tags: [Quote requests]
       operationId: createQuoteRequest
       summary: Submit a quote request
       description: |
-        Accepts a request for asynchronous review. `202 Accepted` means the
-        request was received for processing; it is not a quote, a commitment,
-        or confirmation that a project was accepted. The backend must enforce
-        idempotency, spam protection, validation, and retention limits.
+        Completes a previously created pre-qualified lead using its server-issued
+        leadId. `202 Accepted` means the request was received for processing;
+        it is not a quote, a commitment, or confirmation that a project was
+        accepted. The backend must enforce idempotency, ownership/association
+        of the lead reference, spam protection, validation, retention limits,
+        and cancellation of any pending follow-up reminders.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/CsrfToken'
@@ -51,8 +234,7 @@ paths:
             schema:
               $ref: '#/components/schemas/QuoteRequest'
             example:
-              name: Acme Sistemas
-              email: contato@acme.example
+              leadId: 4ba4c3b4-45ed-4efb-9a31-9a850a7f68b2
               serviceType: integration
               summary: Integração entre o sistema de pedidos e o processador de pagamentos.
       responses:
@@ -458,21 +640,110 @@ components:
             code: SERVICE_UNAVAILABLE
             detail: Tente novamente mais tarde.
   schemas:
-    QuoteRequest:
+    QuoteLead:
       type: object
       additionalProperties: false
-      required: [name, email, serviceType, summary]
+      required: [clientType, contactName, email, phone, projectTimeline, challenge, followUpConsent]
       properties:
-        name:
+        clientType:
+          type: string
+          enum: [individual, business]
+          description: Whether the requester is a person (PF) or legal entity (PJ).
+        organizationName:
+          type: string
+          minLength: 1
+          maxLength: 120
+          description: Required for business requesters; must be omitted for individuals.
+        organizationType:
+          type: string
+          enum: [mei, sole-proprietorship, ltda, sa, other, unknown]
+          description: Legal entity category selected by the requester; not independently verified.
+        organizationSize:
+          type: string
+          enum: [microentrepreneur, microenterprise, small-business, medium-business, large-business, unknown]
+          description: Self-reported company size; not a verified legal or tax classification.
+        contactName:
           type: string
           minLength: 1
           maxLength: 100
-          description: Full name or company name.
-          examples: [Acme Sistemas]
+          description: Full name of the person requesting or responsible for contracting.
+        contactRole:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Optional role or contracting area for a business requester.
         email:
           type: string
           format: email
           maxLength: 150
+        phone:
+          type: string
+          minLength: 10
+          maxLength: 20
+          description: Contact telephone including area/country code where applicable.
+        industry:
+          type: string
+          enum: [technology, financial-services, retail, healthcare, education, other]
+          description: Optional organization or client area of activity.
+        discoverySource:
+          type: string
+          enum: [search-engine, linkedin, instagram, referral, event-community, other]
+          description: Optional source where the requester learned about the portfolio.
+        discoverySourceDetails:
+          type: string
+          minLength: 1
+          maxLength: 150
+          description: Required when discoverySource is other; must be omitted for other source values.
+        projectTimeline:
+          type: string
+          enum: [immediate, within-1-month, 1-3-months, 3-6-months, exploring]
+          description: Expected project start window.
+        investmentRange:
+          type: string
+          enum: [under-10000, 10000-30000, 30000-60000, over-60000]
+          description: Optional estimated investment range in BRL; omitted when not provided.
+        challenge:
+          type: string
+          minLength: 1
+          maxLength: 1200
+          description: Plain-text description of the problem or need; do not include sensitive data.
+        followUpConsent:
+          type: boolean
+          description: Explicit optional authorization for up to three service-related email reminders; false means no automated reminder sequence.
+      allOf:
+        - if:
+            properties:
+              clientType:
+                const: business
+            required: [clientType]
+          then:
+            required: [organizationName, organizationType, organizationSize]
+          else:
+            not:
+              anyOf:
+                - required: [organizationName]
+                - required: [organizationType]
+                - required: [organizationSize]
+                - required: [contactRole]
+        - if:
+            properties:
+              discoverySource:
+                const: other
+            required: [discoverySource]
+          then:
+            required: [discoverySourceDetails]
+          else:
+            not:
+              required: [discoverySourceDetails]
+    QuoteRequest:
+      type: object
+      additionalProperties: false
+      required: [leadId, serviceType, summary]
+      properties:
+        leadId:
+          type: string
+          format: uuid
+          description: Server-issued ID returned by POST /api/v1/quote-leads.
         serviceType:
           type: string
           enum: [backend, integration, data-processing, architecture, other]
@@ -497,6 +768,44 @@ components:
           else:
             not:
               required: [otherScope]
+    QuoteLeadAccepted:
+      type: object
+      additionalProperties: false
+      required: [id, status, createdAt, message]
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          const: in_progress
+        createdAt:
+          type: string
+          format: date-time
+        message:
+          type: string
+          maxLength: 200
+    QuoteLeadFollowUpOptOut:
+      type: object
+      additionalProperties: false
+      required: [withdrawalToken]
+      properties:
+        withdrawalToken:
+          type: string
+          minLength: 32
+          maxLength: 512
+          description: Single-purpose, expiring token issued for consent withdrawal; never a general API credential.
+    QuoteLeadFollowUpOptOutAccepted:
+      type: object
+      additionalProperties: false
+      required: [status, message]
+      properties:
+        status:
+          type: string
+          const: accepted
+        message:
+          type: string
+          maxLength: 200
     QuoteRequestAccepted:
       type: object
       additionalProperties: false

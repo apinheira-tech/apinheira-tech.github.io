@@ -23,7 +23,11 @@ O contrato documenta cenários de sucesso e erros esperados para solicitações 
 
 ## Solicitação de orçamento
 
-A seção `#orcamento` valida os campos no navegador, mas, enquanto o endpoint Spring não estiver configurado, **não envia nem armazena os dados**. O destino fica intencionalmente desabilitado em `script.js` (`quoteApiEndpoint`).
+A seção `#orcamento` agora tem duas etapas. A primeira reúne PF/PJ, organização e responsável contratante, contato por e-mail/telefone, desafio, origem de como a pessoa conheceu o portfólio, prazo e faixas opcionais. Ao escolher “Outro” na origem, é necessário descrevê-la; a segunda etapa detalha o escopo. A autorização opcional para lembretes por e-mail vem desmarcada e não bloqueia o formulário. A validação no navegador é apenas para experiência de uso; com os endpoints não configurados em `script.js`, a demonstração informa que os dados **não são enviados nem armazenados**. Não registra payloads pessoais no console e não cria IDs locais que aparentem confirmar um lead.
+
+O fluxo futuro usa `POST /api/v1/quote-leads` ao concluir a etapa 1, recebendo do servidor o identificador do lead; a etapa 2 envia `POST /api/v1/quote-requests` com esse ID. O recurso lead tem um ciclo de vida próprio porque pode permanecer incompleto e, somente se a pessoa autorizar, entrar numa sequência de até três lembretes (24h, 72h e 7 dias). `POST /api/v1/quote-leads/{leadId}/follow-up-opt-out` representa a retirada da autorização. O serviço futuro deve parar lembretes ao concluir a solicitação, retirar a autorização ou quando o lead deixar de ser elegível. Swagger continua sendo contrato; essas rotas não estão implementadas.
+
+O aviso do formulário é uma informação preliminar, não uma política de privacidade completa nem uma garantia de conformidade legal. Antes de ativar coleta persistente ou e-mails, definir e publicar a identidade/canal do controlador, finalidade e fundamento jurídico aplicável, dados e destinatários, retenção/exclusão, direitos dos titulares, registro da autorização e processo de retirada. A sequência deve ser estritamente relacionada ao pedido, sem transformar a autorização opcional em consentimento geral de marketing. Confirmar o desenho com orientação jurídica/privacidade adequada antes de operar com dados reais.
 
 Ao integrar a API:
 
