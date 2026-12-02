@@ -1,8 +1,26 @@
 const languageSelect = document.querySelector('#site-language');
 const languageStatus = document.querySelector('#language-status');
+const siteHeader = document.querySelector('.site-header');
 let googleTranslateApiPromise;
 let languageStatusTimer;
 let googleTranslateWidgetReady = false;
+
+const updateSiteHeaderHeight = () => {
+  if (siteHeader) {
+    const height = Math.ceil(siteHeader.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--site-header-height', `${height}px`);
+  }
+};
+
+if (siteHeader) {
+  updateSiteHeaderHeight();
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateSiteHeaderHeight).observe(siteHeader);
+  } else {
+    window.addEventListener('resize', updateSiteHeaderHeight, { passive: true });
+  }
+}
 
 const pageLanguages = {
   pt: 'pt-BR',
@@ -916,6 +934,20 @@ const revealElements = document.querySelectorAll('.reveal');
 const hoverMenuCloseTimers = new WeakMap();
 const hoverMenus = document.querySelectorAll('.community-menu, .articles-menu, .home-articles-menu');
 
+hoverMenus.forEach((menu) => {
+  menu.addEventListener('toggle', () => {
+    if (!menu.open) {
+      return;
+    }
+
+    hoverMenus.forEach((otherMenu) => {
+      if (otherMenu !== menu) {
+        otherMenu.removeAttribute('open');
+      }
+    });
+  });
+});
+
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   hoverMenus.forEach((menu) => {
     menu.addEventListener('pointerenter', (event) => {
@@ -941,9 +973,10 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
 }
 
-document.querySelectorAll('.community-preview[href^="#"]').forEach((link) => {
+document.querySelectorAll('header a[href^="#"]').forEach((link) => {
   link.addEventListener('click', () => {
-    link.closest('.community-menu')?.removeAttribute('open');
+    hoverMenus.forEach((menu) => menu.removeAttribute('open'));
+    updateSiteHeaderHeight();
   });
 });
 

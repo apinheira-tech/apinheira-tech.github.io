@@ -24,7 +24,8 @@
   <meta name="twitter:description" content="Portfólio, projetos de arquitetura, artigos e comunidades de tecnologia." />
   <meta name="twitter:image" content="https://apinheira-tech.github.io/img/og-image.png?v=2" />
   <meta name="twitter:image:alt" content="Diagrama do portfólio atual e roadmap de evolução do back-end Java." />
-  <link rel="icon" type="image/png" href="img/favicon.png?v=1" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48 64x64" />
+  <link rel="icon" type="image/png" href="img/favicon.png?v=2" sizes="64x64" />
 
   <!-- Fontes para texto e trechos técnicos. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Estilos personalizados do portfólio. -->
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=23" />
 
   <!-- Tailwind é usado nas classes utilitárias da página. -->
   <script>
@@ -61,17 +62,11 @@
 </head>
 <body class="bg-cosmos antialiased selection:bg-accent/30 selection:text-sky">
 
-  <!-- Navegação principal fixa. -->
-  <header class="fixed top-0 w-full z-40 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
+  <!-- Navegação principal persistente e translúcida. -->
+  <header class="site-header sticky top-0 w-full z-40 border-b border-white/5">
     <div class="site-header__inner max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#home" class="site-brand font-mono text-sm font-medium tracking-wider text-white">
-        <span class="brand-mark-wrap" aria-hidden="true">
-          <img class="brand-mark" src="img/brand-mark.png?v=5" alt="" width="56" height="56" />
-          <svg class="brand-mark__base" viewBox="0 0 384 384" fill="none" focusable="false">
-            <path d="M116 343c7-13 18-13 26 0s19 13 27 0c-8-13-19-13-27 0s-19 13-26 0Z" stroke="#00b4d8" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" />
-            <text x="169" y="326" fill="#00b4d8" font-family="Georgia, serif" font-size="31" font-style="italic">s</text>
-          </svg>
-        </span>
+        <img class="brand-mark" src="img/brand-mark.png?v=6" alt="" width="56" height="56" />
         <span>apinheira<span class="text-sky">-tech</span></span>
         <span class="w-2 h-2 rounded-full bg-cyan status-dot"></span>
       </a>
@@ -80,7 +75,7 @@
         <nav class="site-nav flex items-center gap-8 text-sm font-medium text-gray-400" aria-label="Navegação principal">
           <a href="#home" class="hover:text-white transition-colors">Home</a>
           <a href="#projetos" class="hover:text-white transition-colors">Projetos & Arquitetura</a>
-          <details class="community-menu">
+          <details class="community-menu" name="site-navigation">
             <summary class="community-menu__trigger hover:text-white transition-colors">
               Comunidade
               <svg class="community-menu__chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none">
@@ -109,7 +104,7 @@
               </a>
             </div>
           </details>
-          <details class="articles-menu">
+          <details class="articles-menu" name="site-navigation">
             <summary class="articles-menu__trigger hover:text-white transition-colors">
               Artigos
               <svg class="community-menu__chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none">
@@ -157,7 +152,7 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-6 pt-32 pb-24 space-y-32">
+  <main class="max-w-6xl mx-auto px-6 pt-12 pb-24 space-y-32">
 
     <!-- SEÇÃO 1: HOME & RESUMO EXECUTIVO -->
     <section id="home" class="reveal active space-y-8">
@@ -754,6 +749,6 @@
     </p>
   </footer>
 
-  <script src="script.js?v=15" defer></script>
+  <script src="script.js?v=17" defer></script>
 </body>
 </html>
